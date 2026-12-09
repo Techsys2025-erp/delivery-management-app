@@ -110,10 +110,16 @@ def shot(name):
 
 
 def main():
-    sh(f'pm clear {PKG}')
+    sh('input keyevent KEYCODE_WAKEUP')
+    sh('wm dismiss-keyguard')
     sh(f'monkey -p {PKG} -c android.intent.category.LAUNCHER 1')
-    time.sleep(6)
-    allow_dialogs()
+    for i in range(20):
+        time.sleep(3)
+        allow_dialogs()
+        act = sh('dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity"').strip()
+        LOG.append(f'{i}: {act}')
+        if 'SplashActivity' not in act and act:
+            break
     shot('01_login')
 
     type_into('etUsername', 'E015')
