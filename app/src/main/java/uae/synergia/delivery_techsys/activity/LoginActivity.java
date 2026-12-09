@@ -274,6 +274,11 @@ public class LoginActivity extends BaseActivity implements LoginViewHelper {
 
             @Override
             public void onError(String message) {
+                // Odoo accepted the password but the user is not in a Driver Delivery group: say so plainly.
+                if (message != null && message.contains("not set up as a driver")) {
+                    showAlert(message + " Ask the office to add the user to Driver Delivery > Driver in Odoo.");
+                    return;
+                }
                 showAlert(getString(R.string.login_server_error, message == null ? "" : message));
             }
         });
