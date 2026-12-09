@@ -1,0 +1,499 @@
+<resources>
+    <string name="app_name">DeliveryManagement</string>
+
+    <string name="powered_by">Powered By</string>
+    <string name="synergia_soft">Synergia Soft</string>
+    <string name="hint_login_username">Username</string>
+    <string name="version">Version</string>
+    <!--FONT-->
+    <string name="bold">Roboto_Bold.ttf</string>
+    <string name="light">Roboto_Light.ttf</string>
+    <string name="medium">Roboto_Medium.ttf</string>
+    <string name="regular">Roboto_Regular.ttf</string>
+    <string name="al_bold">almarai_bold.ttf</string>
+    <string name="al_regular">almarai_regular.ttf</string>
+    <string name="f_regular">f_regular.ttf</string>
+    <string name="hint_login_password">Password</string>
+    <string name="l_login_forgot_password">Forgot Password?</string>
+    <string name="btn_login">Log In</string>
+    <string name="hint_old_password">Old Password</string>
+    <string name="hint_new_password">New Password</string>
+    <string name="hint_confirm_new_password">Confirm New Password</string>
+    <string name="update">Update</string>
+    <string name="empty_old_password">Old password can not be empty</string>
+    <string name="empty_new_password">New password can not be empty</string>
+    <string name="empty_confirm_new_password">Confirm new password can not be empty</string>
+    <string name="empty_new_old_password_not_match">New and confirm password does not match</string>
+    <string name="password_update_success">Password update success</string>
+    <string name="batch_no">Batch Number</string>
+    <string name="expiry_date">Expiry Date</string>
+    <string name="count">Count</string>
+    <string name="offline">Offline</string>
+    <string name="copy">Copy</string>
+    <string name="copied">Copied</string>
+    <string name="select_database">Select Database</string>
+    <string name="select_paymode">Payment Mode</string>
+    <string name="select_paymethod">Payment Method</string>
+    <string name="session_expired">Session  expired, please login again</string>
+    <string name="change_server">Change Server URL</string>
+    <string name="hint_url">01.123.123.123:1234</string>
+    <string name="save">Save</string>
+    <string name="save_now">Save Now!</string>
+    <string name="empty_userName">Invalid Username</string>
+    <string name="empty_password">Invalid Password</string>
+    <string name="empty_database">Database can not be empty</string>
+    <string name="empty_url">Server Url can not be empty</string>
+    <string name="empty_id">Server ID can not be empty</string>
+    <string name="empty_pass">Server Password can not be empty</string>
+    <string name="server_port">Server Port</string>
+    <string name="empty_port">Server Port can not be empty</string>
+    <string name="enter_app_password">Enter Password</string>
+    <string name="empty_app_password">Password can not be empty</string>
+    <string name="wrong_app_password">Incorrect password</string>
+    <string name="login_valid_credentials">Valid credentials, user exists in the database</string>
+    <string name="login_invalid_credentials">Invalid credentials, user does not exist or the password is incorrect</string>
+    <string name="login_server_error">Could not verify login with the server. Check your connection and try again. %1$s</string>
+    <string name="server_not_configured">Please configure server settings before logging in</string>
+    <string name="not_connected">Server Status: Not Configured</string>
+    <string name="server_connected">Server Status: Connected</string>
+    <string name="invalid_web">Invalid server url</string>
+    <string name="something_went_wrong">Sorry! Something went wrong, Please check your connection</string>
+    <string name="stock_management">Stock Management</string>
+    <string name="stop_management">Stop Management</string>
+    <string name="reset">Reset</string>
+    <string name="hint_scan_barcode">Scan barcode</string>
+    <string name="submit">Submit</string>
+    <string name="export">Export</string>
+    <string name="please_select_rakes">Please select rakes first</string>
+    <string name="hint_qty">Qty</string>
+    <string name="cancel">Cancel</string>
+    <string name="add">Add</string>
+    <string name="add_qty">Add Qty</string>
+    <string name="empty_qty">Product qty cannot be empty</string>
+    <string name="empty_qty_zero">Product qty cannot be zero</string>
+
+
+    <string name="default_notification_channel_name">PRIMARY</string>
+    <string name="default_notification_channel_id">DSD2</string>
+    <string name="please_enable_enable_as_we_need">Please enable location so that we can provide you better experience</string>
+    <string name="alert_title">Techsys Alert!</string>
+    <string name="ok">Ok</string>
+    <string name="choose_language">Choose Language</string>
+    <string name="yes">Yes</string>
+    <string name="no">No</string>
+    <string name="logout">Sign out</string>
+    <string name="logs">Logs</string>
+    <string name="send_to_telegram">Upload</string>
+    <string name="log_files">Log Files</string>
+    <string name="no_log_files_found">No log files found yet</string>
+    <string name="detailed_logs">Detailed Logs</string>
+    <string name="view">View</string>
+    <string name="confirm_send_log_to_support">Do you want to send this log to the application support?</string>
+    <string name="choose_format_to_send">Send as</string>
+    <string name="send_as_log_file">Log File (.txt)</string>
+    <string name="send_as_excel">Excel (.xls)</string>
+    <string name="location">Location</string>
+    <string name="place_api_key"></string>
+    <string name="please_check_internet">Please check your internet connection</string>
+    <string name="please_sync_before_logout">Please sync offline data before logout</string>
+    <string name="no_data">No data</string>
+    <string name="consignment">Consignment</string>
+    <string name="consignment_details">Consignment Detail</string>
+    <string name="enter_rake_name">Enter Rack Name</string>
+    <string name="please_select_location">Please select location</string>
+    <string name="empty_rake">Please enter rack name</string>
+    <string name="are_you_sure_want_to_logout">You are about to sign out from the mobile. Are you sure about this?</string>
+    <string name="are_you_sure_want_to_exit">Do you want to exit the app?</string>
+    <string name="accounts">Accounts</string>
+    <string name="company_info">Company Info</string>
+    <string name="change_password">Change Password</string>
+    <string name="change_language">Change Language</string>
+    <string name="about_us">About Us</string>
+    <string name="contact_us">Contact Us</string>
+    <string name="faq">Faq</string>
+    <string name="empty_truck">Please Select Truck</string>
+    <string name="empty_driver">Please Select Driver</string>
+    <string name="hint_address">Address</string>
+    <string name="hint_address1">Address 1</string>
+    <string name="hint_name">Name</string>
+    <string name="hint_city">City</string>
+    <string name="hint_state">State</string>
+    <string name="hint_mobile">Mobile Number</string>
+    <string name="hint_country">Country</string>
+    <string name="hint_zip">Zip</string>
+    <string name="hint_website">WebSite</string>
+    <string name="hint_email">Email</string>
+    <string name="fax_number">Fax Number</string>
+    <string name="draft">Draft</string>
+    <string name="rfq">Request for Approval</string>
+    <string name="pending">Pending</string>
+    <string name="confirm">Confirm</string>
+    <string name="assigned">Assigned</string>
+    <string name="collected">Collected</string>
+    <string name="collection_point">Collecton Point</string>
+    <string name="loaded">Loaded</string>
+    <string name="dispatch">Dispatch</string>
+    <string name="transit">Transit</string>
+    <string name="reached_warehouse">Reached Warehouse</string>
+    <string name="in_warehouse">In Warehouse</string>
+    <string name="out_for_delivery">Out for delivery</string>
+    <string name="delivered">Delivered To Client</string>
+    <string name="deliver_update">Delivered and Updated</string>
+    <string name="delivery_date">Delivery Date</string>
+    <string name="invoiced">Invoiced</string>
+    <string name="returned">Returned</string>
+    <string name="pay">Pay</string>
+    <string name="collect">Collect</string>
+    <string name="hint_bank_name">Bank Name</string>
+    <string name="hint_account_number">Account Number</string>
+    <string name="hint_cheque_number">Cheque Number</string>
+    <string name="issue_date">Issue Date</string>
+    <string name="cheque_date">Cheque Date</string>
+    <string name="payment_mode">Payment Mode</string>
+    <string name="payment_type">Payment Type</string>
+    <string name="payment_method">Payment Method</string>
+    <string name="enter_customer_name">Enter Customer Name</string>
+    <string name="hint_transaction_no">Transaction no</string>
+    <string name="hint_amount">Amount</string>
+    <string name="transaction_date">Transaction Date</string>
+    <!-- TODO: Remove or change this placeholder text -->
+    <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="manifest">Manifest Orders</string>
+    <string name="delivery_plan">Delivery Plan</string>
+    <string name="delivery_orders">Delivery Orders</string>
+    <string name="collection_orders">Collection Orders</string>
+    <string name="vehicles">Truck</string>
+    <string name="vehicles_no">Vehicle No</string>
+    <string name="driver_name">Driver Name</string>
+    <string name="driver_license">Driver License Expiry Date</string>
+    <string name="text">Text</string>
+    <string name="dashboard">Dashboard</string>
+    <string name="outbound_receipt">OutBound Receipt</string>
+    <string name="inbound_receipt">InBound Receipt</string>
+    <string name="products__not_found">Item not found</string>
+    <string name="create_manifest">Create Manifest</string>
+    <string name="receiving_branch">Receiving Branch</string>
+    <string name="truck_type">Truck Type</string>
+    <string name="driver">Driver</string>
+    <string name="add_consignment">Add Consignment</string>
+    <string name="add_truck">Add Truck</string>
+    <string name="truck_name">Truck Name</string>
+    <string name="select_fleet">Select Truck</string>
+    <string name="select_driver">Select Driver</string>
+    <string name="truck">Truck</string>
+    <string name="shipment">Shipment</string>
+    <string name="receiving_shipment">Receiving Shipment</string>
+    <string name="single_shipment">Cannot select more than one for Single Shipment</string>
+    <string name="viewpod">View POD</string>
+    <string name="pod">POD</string>
+    <string name="next">Next</string>
+    <string name="back">Back</string>
+    <string-array name="consignee_tab">
+        <item>Active</item>
+        <item>Completed</item>
+        <item>Pending</item>
+    </string-array>
+    <string-array name="Vehicle_Type">
+        <item>Own Vehicle</item>
+        <item>Contract Vehicle</item>
+    </string-array>
+    <string-array name="Shipment">
+        <item>Multiple</item>
+        <item>Single</item>
+    </string-array>
+    <string-array name="collection_type">
+        <item>Pick UP</item>
+        <item>Drop OFF</item>
+    </string-array>
+    <string-array name="shipment_load_type">
+        <item>Full Truck Load(FTL)</item>
+        <item>Loose Truck Load(LTL)</item>
+    </string-array>
+    <string-array name="operation_type">
+        <item>Local</item>
+        <item>International</item>
+    </string-array>
+    <string-array name="shipment_type">
+        <item>Incoming</item>
+        <item>OutGoing</item>
+        <item>Local</item>
+    </string-array>
+    <string-array name="product_type">
+        <item>Chemical</item>
+        <item>General</item>
+    </string-array>
+    <string-array name="delivery_charges">
+        <item>Shipper</item>
+        <item>Consignee</item>
+        <item>Both</item>
+    </string-array>
+    <string-array name="payment_types">
+        <item>Select a Payment Type</item>
+        <item>Cash On Delivery</item>
+        <item>Credit</item>
+    </string-array>
+    <string name="title_activity_create_delivery">CreateDeliveryActivity</string>
+    <string name="prompt_email">Email</string>
+    <string name="prompt_password">Password</string>
+    <string name="action_sign_in">Sign in or register</string>
+    <string name="action_sign_in_short">Sign in</string>
+    <string name="welcome">"Welcome !"</string>
+    <string name="invalid_username">Not a valid username</string>
+    <string name="invalid_password">Password must be >5 characters</string>
+    <string name="login_failed">"Login failed"</string>
+    <string name="load_shipment">Load Shipment</string>
+    <string name="warehouse">WareHouse</string>
+    <string name="area_cde">Area Code</string>
+    <string name="delivery_executive">Delivery Executive</string>
+    <string name="delivery_address">Delivery Address</string>
+    <string name="branch">Branch</string>
+    <string name="user">User</string>
+    <string name="add_location">Add Location</string>
+    <string name="location_added">Location added</string>
+    <string name="change_location">Change Location</string>
+    <string name="done">Done</string>
+    <string name="please_wait">Please wait....</string>
+    <string name="assign">Assign</string>
+    <string name="finish_delivery">Finish Delivery</string>
+    <string name="clear">Clear</string>
+    <string name="signature">Signature</string>
+    <string name="hint_receiver_name">Receiver Name</string>
+    <string name="hint_contact_no">Contact No</string>
+    <string name="delivery_info">Delivery Info</string>
+    <string name="view_details">View Details</string>
+    <string name="are_you_sure_want_to_clear_sale">Are you sure want to clear</string>
+    <string name="stop">Stop Management</string>
+    <string name="destination_location">Destination Location</string>
+    <string name="select_destination">Select Destination</string>
+    <string name="delivery_report_generated">Delivery Report Generated</string>
+    <string name="not_able_to_open_file">Not able to open the file!</string>
+    <string name="file_not_found">File not found!</string>
+    <string name="alert__title">Alert!</string>
+    <string name="allow_permission">Before generate, please allow storage permission!</string>
+    <string name="delivery_report">Delivery Receipt</string>
+    <string name="failed_to_generate">Failed to Generate</string>
+    <string name="receiver_name">Receiver Name Cannot be Empty</string>
+    <string name="create_delivery_orders">Create Delivery Orders</string>
+    <string name="all_status">All Status</string>
+    <string name="hint_search">Search</string>
+    <string name="please_add_delivery_date">Please Add Delivery Date</string>
+    <string name="please_add_shipment_date">Please Add Shipment Date</string>
+    <string name="please_add_vehicle_no">Please Add Vehicle No</string>
+    <string name="please_add_driver_name">Please Add Driver Name</string>
+    <string name="please_add_license_expiry">Please Add License Expiry Date</string>
+    <string name="please_add_truck">Please Add Truck</string>
+    <string name="please_check_stop">Please check Stop Management</string>
+    <string name="please_select_receiving_branches">Please Select Receiving Branches</string>
+    <string name="please_select_destination">Please Select Destination Location</string>
+    <string name="shipper">Shipper</string>
+    <string name="add_shipper_contact">Add Shipper Contact</string>
+    <string name="collection_type">Collection Type</string>
+    <string name="collection_area">Collection Area</string>
+    <string name="shipment_loadtype">Shipment Load Type</string>
+    <string name="operation_type">Operation Type</string>
+    <string name="consignee">Consignee</string>
+    <string name="add_consignee_contact">Add Consignee Contact</string>
+    <string name="add_delivery_address">Add Delivery Address</string>
+    <string name="delivery_area">Delivery Area</string>
+    <string name="delivery_charges">Delivery Charges</string>
+    <string name="no_of_packages">No of Packages</string>
+    <string name="weight">Enter Weight</string>
+    <string name="length">Length</string>
+    <string name="width">Width</string>
+    <string name="height">Height</string>
+    <string name="description">Description</string>
+    <string name="remark">Remark</string>
+    <string name="collection_amount">Collection Amount</string>
+    <string name="shipment_type">Shipment Type</string>
+    <string name="product_type">Product Type</string>
+    <string name="contact_name">Contact Name</string>
+    <string name="phone_no">Mobile No</string>
+    <string name="shipper_contact">Shipper Contact</string>
+    <string name="empty_street1">Street 1 cannot be empty</string>
+    <string name="empty_street2">Street 2 cannot be empty</string>
+    <string name="empty_name">Contact name cannot be empty</string>
+    <string name="empty_number">Mobile number cannot be empty</string>
+    <string name="empty_hint">Email cannot be empty</string>
+    <string name="invalid_phone">Invalid Mobile Number</string>
+    <string name="invalid_email">Invalid Email</string>
+    <string name="empty_shipper_name">Shipper Name Cannot be Empty</string>
+    <string name="please_add_shipper_contact">Please Add Shipper Contact</string>
+    <string name="empty_consignee_name">Consignee Name Cannot be Empty</string>
+    <string name="please_add_consignee_contact">Please Add Consignee Contact</string>
+    <string name="please_add_delivery_address">Please Add Delivery Address Contact</string>
+    <string name="empty_collection_amt">Collection Amount Cannot be Empty</string>
+    <string name="empty_delivery_charges">Delivery Charges Cannot be Empty</string>
+    <string name="empty_delivery_address">Delivery Address Cannot be Empty</string>
+    <string name="empty_delivery_executive">Delivery Executive Cannot be Empty</string>
+    <string name="empty_payment_type">Payment Type Cannot be Empty</string>
+    <string name="empty_packages">Package cannot be empty</string>
+    <string name="empty_weight">Weight cannot be empty</string>
+    <string name="empty_length">Length cannot be empty</string>
+    <string name="empty_height">Height can not be empty</string>
+    <string name="empty_width">Width can not be empty</string>
+    <string name="job_position">Job Position</string>
+    <string name="customers">Customers</string>
+    <string name="shipper_name">Shipper Name</string>
+    <string name="hint_phone">Phone No cannot be Empty</string>
+    <string name="customer_created">Customer Created</string>
+    <string name="consignee_name">Consignee Name</string>
+    <string name="odometervalue">OdoMeter Value</string>
+    <string name="Odometer">Odometer</string>
+    <string name="odometer_management">Odometer Management</string>
+    <string name="please_add_odometer_value">Please Add Odometer Value</string>
+    <string name="create_shipper">Please Create or Select Shipper</string>
+    <string name="create_consignee">Please Create or Select Consignee</string>
+    <string name="shipping_charges">Shipping Charges</string>
+    <string name="reduce_value">Odometer Value Should Greater than Previous</string>
+    <string name="queue">Queue</string>
+    <string name="collect_shipment">Collect Shipment</string>
+    <string name="stop_location">Stop LOcation</string>
+    <string name="total_consignments">Total Consignments</string>
+    <string name="date">Date</string>
+    <string name="total_packages">Total Packages</string>
+    <string name="manifest_details">Manifest Details</string>
+    <string name="fleet_checklist">Fleet CheckList</string>
+    <string name="select_data">No data Selected</string>
+    <string name="outbound_collection">OutBound Collection</string>
+    <string name="street1">Street 1</string>
+    <string name="street2">Street 2</string>
+    <string name="select_collection_area">Select Collection Area</string>
+    <string name="select_delivery_area">Select Delivery Area</string>
+    <string name="not_found_barcode">Barcode Not Scanned</string>
+    <string name="collection_date">Collection Date</string>
+    <string name="collection_executive">Collection Executive</string>
+    <string name="missing_barcodes">Please Check whether barcodes missing from these Consignment</string>
+    <string name="vehicle_check_list">Vehicle Check List</string>
+    <string name="select_state">State</string>
+    <string name="no_data_found">No Data Found</string>
+    <string name="product">Product</string>
+    <string name="unit_price">Unit Price</string>
+    <string name="quantity">Quantity</string>
+    <string name="tax">Tax</string>
+    <string name="expense">Expense Management</string>
+    <string name="select_product">Select Product</string>
+    <string name="please_select_product">Please Select  a Product</string>
+    <string name="name_cannot_empty">Name Cannot be Empty</string>
+    <string name="pro_name_cannot_empty">Product Name Cannot be Empty</string>
+    <string name="unit_price_cannot_empty">Unit Price Cannot be Empty</string>
+    <string name="ncnd_cannot_empty">NCND Cannot be Empty</string>
+    <string name="qty_cannot_empty">Quantity Cannot be Empty</string>
+    <string name="ph_no">Ph:</string>
+    <string name="email">Email:</string>
+    <string name="web">Web:</string>
+    <string name="tax_tele">Tele:</string>
+    <string name="tax_post_box">P.O.BOX:</string>
+    <string name="tax_area">Area :</string>
+    <string name="tax_fax">FAX:</string>
+    <string name="tax_trn_no">TRN No:</string>
+    <string name="print">Print Pdf</string>
+    <string name="view_pdf">View Pdf</string>
+    <string name="biometric">Biometric</string>
+    <string name="select_branch">Select a Branch</string>
+    <string name="select_collection_executive">Select Collection Executive</string>
+    <string name="select_areacode">Select Area Code</string>
+    <string name="select_user">Select User</string>
+    <string name="empty_branch">Please Select Branch</string>
+    <string name="please_add_collection_date">Please Add Collection Date</string>
+    <string name="select_delivery_executive">Select Delivery Executive</string>
+    <string name="collection_order_no">Order No :</string>
+    <string name="shipment_date">Shipment Date</string>
+    <string name="invoice_no">Invoice No</string>
+    <string name="invoice_date">Invoice Date</string>
+    <string name="po_no">PO Number</string>
+    <string name="po_date">PO Date</string>
+    <string name="delivery">Delivery</string>
+    <string name="collection">Collection</string>
+    <string name="delivery_no">Delivery No</string>
+    <string name="ncnd">NCND</string>
+    <string name="shipment_line">Shipment Line</string>
+    <string name="credit">Credit</string>
+    <string name="cash_on_delivery">Cash On Delivery</string>
+    <string name="are_you_sure_want_to_continue">Are you about to confirm</string>
+    <string name="memo">Memo</string>
+    <string name="validate">Validate</string>
+    <string name="total_customers">Total Customers :</string>
+    <string name="customer_info">Customer Iinfo</string>
+    <string name="clearData">Clear Data</string>
+    <string name="uom">UOM</string>
+    <string name="add_shipment_line">Add Shipment Line</string>
+    <string name="empty_product">Empty Product</string>
+    <string name="summary">Summary</string>
+    <string name="customer_name">Customer Name</string>
+    <string name="total_amount">Total Amount</string>
+    <string name="status">Status</string>
+    <string name="order_lines">Order Line</string>
+    <string name="navigate">Navigate</string>
+    <string name="zoom_in">Zoom In</string>
+    <string name="zoom_out">Zoom Out</string>
+    <string name="toggle_sheet">Expand or Collapse</string>
+    <string name="deliver">Deliver</string>
+    <string name="call">Call</string>
+    <string name="upload_proof_img">Upload Image</string>
+    <string name="add_configuration">Add Configuration</string>
+    <string name="server_user">Server User ID</string>
+    <string name="server_pass">Server Password</string>
+    <string name="hint_service_link">Service Link</string>
+    <string name="database">Database</string>
+    <string name="edit_config">Edit Configuration</string>
+    <string name="report">Report</string>
+    <string name="collection_detail">Collection Details</string>
+    <string name="doc_number">Doc Number</string>
+    <string name="doc_date">Doc Date</string>
+    <string name="empty_amount">Amount should not be empty</string>
+    <string name="less_amount">Amount cannot be less than Collection Amount</string>
+    <string name="expected_delivery">Expected Delivery Date</string>
+    <string name="api_base_url">API Base URL</string>
+    <string name="invalid_api_url">Enter a URL starting with http:// or https://</string>
+    <string name="map_api">Google Map Api Key</string>
+    <string name="settings">Settings</string>
+    <string name="db_config">DB Config</string>
+    <string name="test_upload_temp">Test Upload (Temp)</string>
+    <string name="total_collection">Total Collection </string>
+    <string name="total_delivery">Total Delivery</string>
+    <string name="image_mandatory">Image Mandatory</string>
+    <string name="fab_content_desc">fab</string>
+    <string name="collection_report_generated">Collection Report Generated</string>
+    <string name="show">Show</string>
+    <string name="hint_search_by_id_name">Customer Search</string>
+    <string name="more_options">More Options</string>
+    <string name="delivere">Delivered</string>
+    <string name="my_location">My Location</string>
+    <string name="have_a_wonderful_day">Have a wonderful Day . . . . .!</string>
+    <string name="total_delivered">Total Delivered</string>
+    <string name="total_pending">Total Pending</string>
+    <string name="over_due_deliveries">Overdue Deliveries</string>
+    <string name="total_collected">Total Collected</string>
+    <string name="total_overdue_deliveries">Total Overdue Deliveries</string>
+    <string name="total_collection_pending">Total Collection Pending</string>
+    <string name="sales">Deliveries</string>
+    <string name="rma">RMA</string>
+    <string name="total_jobs">Total Jobs</string>
+    <string name="action_done">Action Done</string>
+    <string name="action_pending">Action Pending</string>
+    <string name="item_collection_location">Item Collection from Customer Location</string>
+    <string name="order_line">ORDER LINE</string>
+    <string name="pick">Pick</string>
+    <string name="delivery_number">Delivery Number</string>
+    <string name="contact_person">Contact Person</string>
+    <string name="qty_issued">Qty Issued</string>
+    <string name="pending_since">Pending since</string>
+    <string name="deliver_btn">DELIVER</string>
+    <string name="hint_picked_from">Picked From (name)</string>
+    <string name="hint_deliver_to">Deliver To (name)</string>
+    <string name="serial_no">Serial No</string>
+    <string name="remarks">Remarks</string>
+    <string name="rma_pick_info">Pick Item Info</string>
+    <string name="rma_deliver_info">Deliver Item Info</string>
+    <string name="name_mandatory">Please enter a name</string>
+    <string-array name="filter_status">
+        <item>Multiple</item>
+        <item>Single</item>
+    </string-array>
+
+    <array name="details">
+        <item>Shipment</item>
+        <item>Delivery</item>
+        <item>Confirm</item>
+    </array>
+</resources>

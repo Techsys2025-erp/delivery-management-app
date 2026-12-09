@@ -1,0 +1,66 @@
+name: Build APK
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK
+        id: build
+        continue-on-error: true
+        run: |
+          set -o pipefail
+          chmod +x gradlew
+          ./gradlew --no-daemon --stacktrace assembleDebug 2>&1 | tee build.log
+
+      - name: Collect APK
+        if: always()
+        run: |
+          mkdir -p out
+          cp build.log out/ || true
+          for f in app/build/outputs/apk/debug/*.apk; do
+            [ -f "$f" ] && cp "$f" "out/DeliveryManagement-odoo-debug-${GITHUB_SHA::7}.apk"
+          done
+          ls -la out
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: apk-and-log
+          path: out/
+
+      # Latest APK + build log on the "apk-builds" branch (overwritten each run), easy to download.
+      - name: Publish to apk-builds branch
+        if: always()
+        run: |
+          cp -r out /tmp/out
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan apk-builds
+          git rm -rfq .
+          rm -rf ./* .gradle || true
+          cp /tmp/out/* .
+          echo "Built from ${GITHUB_SHA} on $(date -u)" > BUILD_INFO.txt
+          git add -A
+          git commit -m "APK build for ${GITHUB_SHA::7} (${{ steps.build.outcome }})"
+          git push -f origin apk-builds
+
+      - name: Fail if the build failed
+        if: steps.build.outcome != 'success'
+        run: exit 1

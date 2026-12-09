@@ -1,0 +1,17 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="AppThemeSplash" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/app_bar_color</item>
+        <item name="colorPrimaryDark">@color/app_bar_color</item>
+        <item name="colorAccent">@color/colorPrimary</item>
+        <item name="android:statusBarColor">@color/app_bar_color</item>
+    </style>
+
+    <style name="AppTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/app_bar_color</item>
+        <item name="colorPrimaryDark">@color/app_bar_color</item>
+        <item name="colorAccent">@color/colorPrimary</item>
+    </style>
+</resources>

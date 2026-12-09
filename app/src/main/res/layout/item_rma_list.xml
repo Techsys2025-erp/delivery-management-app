@@ -1,0 +1,125 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/main_lay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginEnd="10dp"
+        android:layout_marginBottom="2dp"
+        app:cardCornerRadius="12dp"
+        app:cardElevation="3dp"
+        app:cardUseCompatPadding="true"
+        app:cardBackgroundColor="@color/white">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <!-- SI Number + Status row -->
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/si_number"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentStart="true"
+                    android:fontFamily="@font/robotomedium"
+                    android:text="SI173311"
+                    android:textColor="@color/theme_text_color"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:id="@+id/status"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentEnd="true"
+                    android:fontFamily="@font/robotomedium"
+                    android:text="Picked"
+                    android:textColor="@color/light_gray"
+                    android:textSize="12sp" />
+
+            </RelativeLayout>
+
+            <!-- Divider -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginBottom="6dp"
+                android:background="@color/gery_inactive" />
+
+            <!-- Company name -->
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/company_name"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:fontFamily="@font/robotomedium"
+                android:text="CAPRICORN BAKERY LLC"
+                android:textColor="@color/theme_text_color"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <!-- Delivery Number -->
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/delivery_number"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:fontFamily="@font/robotomedium"
+                android:text="Delivery Number : DN157123"
+                android:textColor="@color/dark_gray"
+                android:textSize="12sp" />
+
+            <!-- Delivery Date -->
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/delivery_date"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="3dp"
+                android:fontFamily="@font/robotomedium"
+                android:text="Delivery Date : 04-04-2026"
+                android:textColor="@color/dark_gray"
+                android:textSize="12sp" />
+
+            <!-- Pending since -->
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/pending_since"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:fontFamily="@font/robotomedium"
+                android:text="* Pending since 88 days"
+                android:textColor="@color/red_active"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- CALL button -->
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_call"
+                android:layout_width="wrap_content"
+                android:layout_height="36dp"
+                android:layout_gravity="end"
+                android:layout_marginTop="8dp"
+                android:fontFamily="@font/robotomedium"
+                android:text="CALL"
+                android:textColor="@color/white"
+                android:textSize="12sp"
+                app:backgroundTint="@color/orange_inactive"
+                app:cornerRadius="18dp" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+</RelativeLayout>

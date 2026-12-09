@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:padding="3dp"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+    <uae.synergia.delivery_techsys.utils.ui.TextViewBold
+        android:id="@+id/offline_label"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentLeft="true"
+        android:background="@color/red"
+        android:gravity="center"
+        android:padding="3dp"
+        android:text="@string/offline"
+        android:textColor="@color/white"
+        android:textSize="10sp"
+        android:visibility="visible" />
+
+    <uae.synergia.delivery_techsys.utils.ui.TextViewBold
+        android:id="@+id/reason"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:layout_marginLeft="5dp"
+        android:layout_marginRight="3dp"
+        android:layout_toLeftOf="@+id/copy"
+        android:layout_toRightOf="@+id/offline_label"
+        android:gravity="center_vertical"
+        android:text=""
+        android:textColor="@color/app_bar_color"
+        android:textSize="13sp"
+        android:visibility="visible" />
+
+    <uae.synergia.delivery_techsys.utils.ui.TextViewBold
+        android:id="@+id/copy"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentRight="true"
+        android:background="@color/app_bar_color"
+        android:gravity="center"
+        android:maxLines="1"
+        android:padding="3dp"
+        android:text="@string/copy"
+        android:textColor="@color/white"
+        android:textSize="10sp"
+        android:visibility="visible" />
+</RelativeLayout>

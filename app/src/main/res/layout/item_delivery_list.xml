@@ -1,0 +1,178 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    xmlns:card_view="http://schemas.android.com/tools">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/main_lay"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_marginTop="5dp"
+        android:layout_marginEnd="10dp"
+        card_view:cardCornerRadius="20dp"
+        card_view:cardElevation="5dp"
+        card_view:cardUseCompatPadding="true"
+        app:cardBackgroundColor="@color/white"
+        app:cardCornerRadius="5dp"
+        app:cardElevation="0dp"
+        app:contentPadding="5dp">
+
+
+        <LinearLayout
+            android:id="@+id/linear"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@color/white"
+            android:orientation="vertical">
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_vertical"
+                android:gravity="center_vertical">
+                
+
+                <RelativeLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_centerVertical="true"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginEnd="10dp"
+                    android:orientation="vertical">
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/inv_number"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="5dp"
+                        android:layout_toLeftOf="@+id/state"
+                        android:fontFamily="@font/robotomedium"
+                        android:text=""
+                        android:textColor="@color/theme_text_color"
+                        android:textSize="17sp" />
+
+                    <View
+                        android:id="@+id/line"
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_below="@+id/inv_number"
+                        android:layout_marginLeft="0dp"
+                        android:layout_marginTop="5dp"
+                        android:background="@color/light_gray"></View>
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/state"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_alignParentRight="true"
+                        android:fontFamily="@font/robotomedium"
+                        android:text="confirm"
+                        android:textColor="@color/red_inactive"
+                        android:textSize="10sp"
+                        android:visibility="gone" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/customer"
+                        android:layout_below="@+id/line"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="5dp"
+                        android:fontFamily="@font/robotomedium"
+                        android:text=""
+                        android:visibility="visible"
+                        android:textColor="@color/theme_text_color"
+                        android:textSize="12sp" />
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/delivery_no"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/customer"
+                        android:layout_marginRight="10dp"
+                        android:fontFamily="@font/robotomedium"
+                        android:text=""
+                        android:textColor="@color/light_gray"
+                        android:textSize="12sp" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/delivery_date"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/delivery_no"
+                        android:layout_marginRight="10dp"
+                        android:fontFamily="@font/robotomedium"
+                        android:text=""
+                        android:textColor="@color/light_gray"
+                        android:textSize="12sp" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/po_number"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/inv_number"
+                        android:layout_marginRight="10dp"
+                        android:visibility="gone"
+                        android:fontFamily="@font/robotomedium"
+                        android:text=""
+                        android:textColor="@color/light_gray"
+                        android:textSize="12sp" />
+
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/pending"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_below="@+id/delivery_date"
+                        android:layout_marginTop="5dp"
+                        android:fontFamily="@font/robotomedium"
+                        android:text=""
+                        android:visibility="gone"
+                        android:textStyle="bold"
+                        android:textColor="@color/red"
+                        android:textSize="12sp" />
+
+
+                </RelativeLayout>
+            </RelativeLayout>
+            <LinearLayout
+                android:id="@+id/btn_lay"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="5dp"
+                android:layout_marginTop="10dp"
+                android:layout_below="@+id/linear"
+                android:layout_marginRight="5dp"
+                android:layout_gravity="end">
+                <uae.synergia.delivery_techsys.utils.ui.RegularButton
+                    android:id="@+id/btnCall"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginRight="10dp"
+                    android:layout_weight="1"
+                    android:minWidth="120dp"
+                    android:text="@string/call"
+                    android:textColor="@color/white"
+                    app:backgroundTint="@color/orange_inactive"
+                    app:backgroundTintMode="src_atop"
+                    app:cornerRadius="15dp" />
+
+
+
+                <uae.synergia.delivery_techsys.utils.ui.RegularButton
+                    android:id="@+id/btnNavigate"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:minWidth="120dp"
+                    android:text="@string/navigate"
+                    android:textColor="@color/white"
+                    app:backgroundTint="@color/orange_inactive"
+                    app:backgroundTintMode="src_atop"
+                    app:cornerRadius="15dp" />
+            </LinearLayout>
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+</RelativeLayout>

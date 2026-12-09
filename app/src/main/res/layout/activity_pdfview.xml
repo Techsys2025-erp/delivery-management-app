@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/white"
+    android:orientation="vertical">
+
+    <include
+        layout="@layout/header"
+        android:id="@+id/top_lay" />
+
+    <com.github.barteksc.pdfviewer.PDFView
+        android:id="@+id/pdfView"
+        android:layout_below="@+id/top_lay"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:layout_width="wrap_content"
+        android:layout_margin="5dp"
+        android:src="@drawable/ic_share"
+        app:tint="@color/white"
+        app:tintMode="src_atop"
+        android:id="@+id/share"
+        app:backgroundTintMode="src_atop"
+        app:backgroundTint="@color/colorPrimary"
+        android:layout_alignParentRight="true"
+        android:layout_alignParentBottom="true"
+        android:layout_height="wrap_content"></com.google.android.material.floatingactionbutton.FloatingActionButton>
+
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/print"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="5dp"
+        android:layout_toLeftOf="@+id/share"
+        android:src="@drawable/ic_print"
+        app:backgroundTint="@color/colorPrimary"
+        app:backgroundTintMode="src_atop"
+        app:tint="@color/white"
+        app:tintMode="src_atop"></com.google.android.material.floatingactionbutton.FloatingActionButton>
+</RelativeLayout>

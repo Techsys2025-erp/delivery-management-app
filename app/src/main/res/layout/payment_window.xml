@@ -1,0 +1,440 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/white"
+    android:layout_width="match_parent"
+    android:orientation="vertical"
+    android:layout_height="match_parent">
+
+    <include
+        android:id="@+id/top_lay"
+        layout="@layout/header" />
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/partner_name"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/robotobold"
+                android:gravity="center"
+                android:hint="@string/contact_name"
+                android:paddingStart="10dp"
+                android:paddingEnd="20dp"
+                android:textColor="@color/theme_text_color"
+                android:textSize="15sp" />
+
+            <androidx.appcompat.widget.AppCompatTextView
+                android:id="@+id/amount"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="10dp"
+                android:fontFamily="@font/robotobold"
+                android:gravity="center"
+                android:hint="@string/hint_amount"
+                android:paddingStart="10dp"
+                android:paddingEnd="20dp"
+                android:textColor="@color/theme_text_color"
+                android:textSize="15sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/payment_mode"
+                    android:textColor="@color/theme_text_color"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <uae.synergia.delivery_techsys.utils.ui.materialspinner.MaterialSpinner
+                    android:id="@+id/payment_mode"
+                    android:layout_width="match_parent"
+                    android:layout_height="45dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_margin="10sp"
+                    android:fontFamily="@font/open_sans_regular"
+                    android:text="@string/select_paymode"
+                    android:textColor="@color/theme_text_color"
+                    android:textSize="13sp"
+                    app:ms_arrow_tint="@color/theme_text_color"
+                    app:ms_background_selector="@drawable/ic_edit_text_bg"
+                    app:ms_padding_bottom="5dp"
+                    app:ms_padding_left="5dp"
+                    app:ms_padding_right="3dp"
+                    app:ms_padding_top="5dp" />
+            </LinearLayout>
+
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+
+                <com.google.android.material.textfield.TextInputLayout
+                    android:id="@+id/view"
+                    style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:layout_margin="10sp"
+                    android:layout_marginBottom="12dp"
+                    android:hint="@string/date"
+                    android:textSize="18sp">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/date"
+                        android:layout_width="match_parent"
+                        android:layout_height="50dp"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginBottom="5dp"
+                        android:background="@drawable/ic_edit_text_bg"
+                        android:fontFamily="@font/open_sans_semi_bold"
+                        android:gravity="center_vertical"
+                        android:imeOptions="actionNext"
+                        android:inputType="textWebEditText"
+                        android:maxLines="1"
+                        android:paddingStart="20dp"
+                        android:paddingEnd="20dp"
+                        android:singleLine="true"
+                        android:text=""
+                        android:textColor="@color/theme_text_color"
+                        android:textCursorDrawable="@drawable/cursor"
+                        android:textSize="15sp" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <ImageView
+                    android:id="@+id/p_date"
+                    android:layout_width="30dp"
+                    android:layout_height="20dp"
+                    android:layout_alignRight="@+id/view"
+                    android:layout_centerVertical="true"
+                    android:layout_marginRight="12dp"
+                    android:src="@drawable/ic_calender" />
+            </RelativeLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_margin="10sp"
+                android:layout_marginBottom="12dp"
+                android:hint="@string/memo"
+                android:textSize="18sp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/memo"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/ic_edit_text_bg"
+                    android:drawablePadding="10dp"
+                    android:fontFamily="@font/open_sans_semi_bold"
+                    android:gravity="center_vertical"
+                    android:imeOptions="actionNext"
+                    android:inputType="numberDecimal"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    android:textColor="@color/theme_text_color"
+                    android:textSize="15sp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <LinearLayout
+                android:id="@+id/electronic_lay"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <uae.synergia.delivery_techsys.utils.ui.MTextInputLayout
+                    android:id="@+id/transaction_no_lay"
+                    style="@style/MEditTextStyle_Black"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginRight="10dp"
+                    android:hint="@string/hint_transaction_no"
+                    android:textSize="18sp"
+                    app:mFont="@string/regular">
+
+                    <uae.synergia.delivery_techsys.utils.ui.MTextInputEditText
+                        android:id="@+id/transaction_no_ed"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:imeOptions="actionDone"
+                        android:inputType="text"
+                        android:textColor="@color/black"
+                        android:textColorHint="@color/light_gray"
+                        android:textCursorDrawable="@drawable/cursor"
+                        android:textSize="18sp"
+                        app:mFont="@string/regular" />
+                </uae.synergia.delivery_techsys.utils.ui.MTextInputLayout>
+
+
+                <uae.synergia.delivery_techsys.utils.ui.RegularButton
+                    android:id="@+id/transaction_date"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginRight="10dp"
+                    android:backgroundTint="@color/dark_gray"
+                    android:backgroundTintMode="src_atop"
+                    android:text="@string/transaction_date"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="18sp" />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/lay_bank"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <uae.synergia.delivery_techsys.utils.ui.MTextInputLayout
+                    android:id="@+id/bankName_lay"
+                    style="@style/MEditTextStyle_Black"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="20dp"
+                    android:layout_marginRight="10dp"
+                    android:hint="@string/hint_bank_name"
+                    android:textSize="18sp"
+                    app:mFont="@string/regular">
+
+                    <uae.synergia.delivery_techsys.utils.ui.MTextInputEditText
+                        android:id="@+id/bankName_ed"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:imeOptions="actionNext"
+                        android:inputType="text"
+                        android:textColor="@color/black"
+                        android:textColorHint="@color/light_gray"
+                        android:textCursorDrawable="@drawable/cursor"
+                        android:textSize="18sp"
+                        app:mFont="@string/regular" />
+                </uae.synergia.delivery_techsys.utils.ui.MTextInputLayout>
+
+                <uae.synergia.delivery_techsys.utils.ui.MTextInputLayout
+                    android:id="@+id/account_number_lay"
+                    style="@style/MEditTextStyle_Black"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginRight="10dp"
+                    android:hint="@string/hint_account_number"
+                    android:textSize="18sp"
+                    app:mFont="@string/regular">
+
+                    <uae.synergia.delivery_techsys.utils.ui.MTextInputEditText
+                        android:id="@+id/account_number_ed"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:imeOptions="actionNext"
+                        android:inputType="number"
+                        android:textColor="@color/black"
+                        android:textColorHint="@color/light_gray"
+                        android:textCursorDrawable="@drawable/cursor"
+                        android:textSize="18sp"
+                        app:mFont="@string/regular" />
+                </uae.synergia.delivery_techsys.utils.ui.MTextInputLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/lay_cheque"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <uae.synergia.delivery_techsys.utils.ui.MTextInputLayout
+                    android:id="@+id/cheque_number_lay"
+                    style="@style/MEditTextStyle_Black"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginRight="10dp"
+                    android:hint="@string/hint_cheque_number"
+                    android:textSize="18sp"
+                    app:mFont="@string/regular">
+
+                    <uae.synergia.delivery_techsys.utils.ui.MTextInputEditText
+                        android:id="@+id/cheque_number_ed"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:imeOptions="actionDone"
+                        android:inputType="number"
+                        android:textColor="@color/black"
+                        android:textColorHint="@color/light_gray"
+                        android:textCursorDrawable="@drawable/cursor"
+                        android:textSize="18sp"
+                        app:mFont="@string/regular" />
+                </uae.synergia.delivery_techsys.utils.ui.MTextInputLayout>
+
+                <uae.synergia.delivery_techsys.utils.ui.RegularButton
+                    android:id="@+id/issue_date"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginRight="10dp"
+                    android:backgroundTint="@color/dark_gray"
+                    android:backgroundTintMode="src_atop"
+                    android:text="@string/issue_date"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="18sp" />
+
+                <uae.synergia.delivery_techsys.utils.ui.RegularButton
+                    android:id="@+id/cheque_date"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:layout_marginLeft="10dp"
+                    android:layout_marginTop="8dp"
+                    android:layout_marginRight="10dp"
+                    android:backgroundTint="@color/dark_gray"
+                    android:backgroundTintMode="src_atop"
+                    android:text="@string/cheque_date"
+                    android:textAllCaps="false"
+                    android:textColor="@color/white"
+                    android:textSize="18sp" />
+            </LinearLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_margin="10sp"
+                android:layout_marginBottom="12dp"
+                android:hint="@string/hint_receiver_name"
+                android:textSize="18sp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/receiver_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/ic_edit_text_bg"
+                    android:drawablePadding="10dp"
+                    android:fontFamily="@font/open_sans_semi_bold"
+                    android:gravity="center_vertical"
+                    android:imeOptions="actionNext"
+                    android:inputType="numberDecimal"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    android:textColor="@color/theme_text_color"
+                    android:textSize="15sp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:layout_margin="10sp"
+                android:layout_marginBottom="12dp"
+                android:hint="@string/hint_contact_no"
+                android:textSize="18sp">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/contact_no"
+                    android:layout_width="match_parent"
+                    android:layout_height="50dp"
+                    android:layout_marginTop="20dp"
+                    android:background="@drawable/ic_edit_text_bg"
+                    android:drawablePadding="10dp"
+                    android:fontFamily="@font/open_sans_semi_bold"
+                    android:gravity="center_vertical"
+                    android:imeOptions="actionNext"
+                    android:inputType="numberDecimal"
+                    android:paddingStart="20dp"
+                    android:paddingEnd="20dp"
+                    android:textColor="@color/theme_text_color"
+                    android:textSize="15sp" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <RelativeLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginLeft="20dp"
+                android:layout_marginTop="20dp"
+                android:layout_marginRight="20dp"
+                android:orientation="horizontal">
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_alignParentLeft="true"
+                    android:layout_centerVertical="true"
+                    android:text="@string/signature"
+                    android:textColor="@color/app_bar_color"
+                    android:textSize="18sp" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/clear"
+                    android:layout_width="wrap_content"
+                    android:layout_height="40dp"
+                    android:layout_alignParentRight="true"
+                    android:backgroundTint="@color/colorPrimary"
+                    android:backgroundTintMode="src_atop"
+                    android:text="@string/clear"
+                    android:textSize="10sp"
+                    app:cornerRadius="15dp" />
+            </RelativeLayout>
+
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="150dp"
+                android:layout_marginLeft="30sp"
+                android:layout_marginTop="10dp"
+                android:layout_marginRight="30sp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="15dp"
+                app:cardElevation="8dp">
+
+                <com.github.gcacace.signaturepad.views.SignaturePad
+                    android:id="@+id/signature_pad"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent" />
+
+            </androidx.cardview.widget.CardView>
+
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/validate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:layout_marginTop="20dp"
+                android:backgroundTint="@color/colorPrimary"
+                android:backgroundTintMode="src_atop"
+                android:text="@string/submit"
+                app:cornerRadius="15dp">
+
+            </com.google.android.material.button.MaterialButton>
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

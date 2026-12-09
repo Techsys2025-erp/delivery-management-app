@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="@color/screen_bg">
+
+
+        <include
+            android:id="@+id/header"
+            layout="@layout/header" />
+
+        <androidx.core.widget.NestedScrollView
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_below="@+id/header"
+            android:fitsSystemWindows="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingLeft="5dp"
+                android:paddingRight="5dp">
+
+                <androidx.cardview.widget.CardView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="15dp"
+                    app:cardBackgroundColor="@color/white"
+                    app:cardCornerRadius="15dp"
+                    app:cardElevation="0dp">
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:padding="6dp"
+                        android:orientation="vertical">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/summary"
+                            android:textAllCaps="true"
+                            android:textSize="20dp"
+                            android:textColor="@color/orange_colour"
+                            app:backgroundTint="@color/gery_inactive"
+                            app:backgroundTintMode="src_atop"
+                            app:cornerRadius="15dp"
+                            app:textAllCaps="true" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/customer_name"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_horizontal"
+                            android:layout_marginTop="5dp"
+                            android:fontFamily="@font/robotomedium"
+                            android:text=""
+                            android:textColor="@color/theme_text_color"
+                            android:textSize="18sp" />
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="15sp"
+                            android:gravity="center_horizontal"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/collect"
+                                android:layout_width="wrap_content"
+                                android:layout_height="38dp"
+                                android:layout_gravity="end"
+                                android:layout_marginLeft="5dp"
+                                android:fontFamily="@font/robotomedium"
+                                android:text="@string/collect"
+                                android:backgroundTint="@color/orange_inactive"
+                                android:textColor="@color/white"
+                                android:textSize="12sp"
+                                android:visibility="visible"
+                                app:cornerRadius="4dp" />
+
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:orientation="horizontal"
+                            android:weightSum="2">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/doc_number"
+                                android:textAllCaps="false"
+                                android:fontFamily="@font/robotomedium"
+                                android:textColor="@color/gray" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/doc_number"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:ellipsize="marquee"
+                                android:fontFamily="@font/robotomedium"
+                                android:text=""
+                                android:textColor="@color/theme_text_color" />
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:orientation="horizontal"
+                            android:weightSum="2">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/doc_date"
+                                android:textAllCaps="false"
+                                android:fontFamily="@font/robotomedium"
+                                android:textColor="@color/gray" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/doc_date"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:ellipsize="marquee"
+                                android:fontFamily="@font/robotomedium"
+                                android:text=""
+                                android:textColor="@color/theme_text_color" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:orientation="horizontal"
+                            android:weightSum="2">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/collection_type"
+                                android:textAllCaps="false"
+                                android:fontFamily="@font/robotomedium"
+                                android:textColor="@color/gray" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/collection_type"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:ellipsize="marquee"
+                                android:text=""
+                                android:fontFamily="@font/robotomedium"
+                                android:textColor="@color/theme_text_color"
+                                android:singleLine="true"  />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:orientation="horizontal"
+                            android:weightSum="2">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/hint_amount"
+                                android:textAllCaps="false"
+                                android:fontFamily="@font/robotomedium"
+                                android:textColor="@color/gray" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/amount"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:ellipsize="marquee"
+                                android:text=""
+                                android:fontFamily="@font/robotomedium"
+                                android:textColor="@color/theme_text_color"
+                                android:singleLine="true"  />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:orientation="horizontal"
+                            android:weightSum="2">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/collection_date"
+                                android:textAllCaps="false"
+                                android:fontFamily="@font/robotomedium"
+                                android:textColor="@color/gray" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/collection_date"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:ellipsize="marquee"
+                                android:text=""
+                                android:fontFamily="@font/robotomedium"
+                                android:textColor="@color/theme_text_color"
+                                android:singleLine="true"  />
+                        </LinearLayout>
+
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:orientation="horizontal"
+                            android:weightSum="2">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/hint_cheque_number"
+                                android:textAllCaps="false"
+                                android:fontFamily="@font/robotomedium"
+                                android:textColor="@color/gray" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/cheque_number"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:ellipsize="marquee"
+                                android:text=""
+                                android:fontFamily="@font/robotomedium"
+                                android:textColor="@color/theme_text_color" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:orientation="horizontal"
+                            android:weightSum="2">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/cheque_date"
+                                android:textAllCaps="false"
+                                android:fontFamily="@font/robotomedium"
+                                android:textColor="@color/gray" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/cheque_date"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:ellipsize="marquee"
+                                android:text=""
+                                android:fontFamily="@font/robotomedium"
+                                android:textColor="@color/theme_text_color"
+                                android:singleLine="true"  />
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:orientation="horizontal"
+                            android:weightSum="2">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/status"
+                                android:textAllCaps="false"
+                                android:fontFamily="@font/robotomedium"
+                                android:textColor="@color/gray" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/status"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:ellipsize="marquee"
+                                android:text=""
+                                android:fontFamily="@font/robotomedium"
+                                android:textColor="@color/theme_text_color"
+                                android:singleLine="true"  />
+                        </LinearLayout>
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:orientation="horizontal"
+                            android:weightSum="2">
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/remark"
+                                android:textAllCaps="false"
+                                android:fontFamily="@font/robotomedium"
+                                android:textColor="@color/gray" />
+
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/remark"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:ellipsize="marquee"
+                                android:text=""
+                                android:fontFamily="@font/robotomedium"
+                                android:textColor="@color/theme_text_color"
+                                android:singleLine="true"  />
+                        </LinearLayout>
+
+
+                    </LinearLayout>
+
+
+                </androidx.cardview.widget.CardView>
+
+                <!---->
+            </LinearLayout>
+        </androidx.core.widget.NestedScrollView>
+
+    </RelativeLayout>
+
+</RelativeLayout>

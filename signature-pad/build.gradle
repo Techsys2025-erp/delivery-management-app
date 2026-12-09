@@ -1,0 +1,25 @@
+apply plugin: 'com.android.library'
+
+
+
+android {
+    namespace 'com.github.gcacace.signaturepad'
+    compileSdk 34
+
+    defaultConfig {
+        minSdkVersion 14
+        targetSdkVersion 28
+        consumerProguardFiles 'proguard-rules-consumer.pro'
+    }
+
+    dataBinding {
+        enabled = true
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+//    kotlinOptions {
+//        jvmTarget = '1.8'
+//    }
+}

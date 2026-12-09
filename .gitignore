@@ -1,0 +1,12 @@
+.gradle/
+*.bin
+build/
+app/release/
+.idea/caches/
+
+local.properties
+keystore.properties
+*.keystore
+*.jks
+backend/.env
+app/src/main/res/raw/service_account.json

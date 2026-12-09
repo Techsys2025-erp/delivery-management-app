@@ -1,0 +1,68 @@
+{
+  "project_info": {
+    "project_number": "12759376416",
+    "project_id": "delivery-a6c75",
+    "storage_bucket": "delivery-a6c75.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:12759376416:android:67c669620270f51d635245",
+        "android_client_info": {
+          "package_name": "uae.synergia.delivery"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "12759376416-sbqk2qhkqjogd40jh1khcj5lhlhhup2d.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDOcIDDF4Wr6fa9JmXlxh8eslfeLZ-lvwI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "12759376416-sbqk2qhkqjogd40jh1khcj5lhlhhup2d.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:12759376416:android:189674f4d00a958c635245",
+        "android_client_info": {
+          "package_name": "uae.synergia.delivery_techsys"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "12759376416-sbqk2qhkqjogd40jh1khcj5lhlhhup2d.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDOcIDDF4Wr6fa9JmXlxh8eslfeLZ-lvwI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "12759376416-sbqk2qhkqjogd40jh1khcj5lhlhhup2d.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

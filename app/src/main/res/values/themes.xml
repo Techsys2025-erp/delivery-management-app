@@ -1,0 +1,122 @@
+<resources xmlns:tools="http://schemas.android.com/tools">
+    <!-- Base application theme. -->
+    <style name="AppThemeSplash" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimary</item>
+        <item name="colorAccent">@color/colorPrimary</item>
+        <item name="android:statusBarColor">@color/colorPrimary</item>
+    </style>
+
+    <style name="AppTheme" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <!-- Customize your theme here. -->
+        <item name="colorPrimary">@color/colorPrimary</item>
+        <item name="colorPrimaryDark">@color/colorPrimary</item>
+        <item name="colorAccent">@color/colorPrimary</item>
+    </style>
+    <style name="MEditTextStyle" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense">
+        <!-- Hint color and label color in FALSE state -->
+        <item name="boxStrokeColor">@color/focus_tint_dark</item>
+        <item name="helperTextTextColor">@color/white</item>
+        <item name="boxStrokeWidth">2dp</item>
+        <item name="hintTextColor">@color/white</item>
+        <item name="boxBackgroundColor">@android:color/transparent</item>
+        <!-- Label color in TRUE state and bar color FALSE and TRUE State -->
+        <item name="colorAccent">@color/white</item>
+        <item name="colorControlNormal">@color/white</item>
+        <item name="colorControlActivated">@color/white</item>
+    </style>
+
+    <style name="MEditTextStyle_Black" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox">
+        <!-- Hint color and label color in FALSE state -->
+        <item name="boxStrokeColor">@color/drawer_icon_color</item>
+        <item name="helperTextTextColor">@color/drawer_icon_color</item>
+        <item name="boxStrokeWidth">2dp</item>
+        <item name="hintTextColor">@color/dark_gray</item>
+        <item name="boxBackgroundColor">@color/white</item>
+        <!-- Label color in TRUE state and bar color FALSE and TRUE State -->
+        <item name="colorAccent">@color/drawer_icon_color</item>
+        <item name="colorControlNormal">@color/drawer_icon_color</item>
+        <item name="colorControlActivated">@color/drawer_icon_color</item>
+    </style>
+
+    <style name="MEditTextStyle_Search" parent="Widget.MaterialComponents.TextInputLayout.FilledBox">
+        <!-- Hint color and label color in FALSE state -->
+        <item name="helperTextTextColor">@color/drawer_icon_color</item>
+        <item name="hintTextColor">@color/dark_gray</item>
+        <item name="boxBackgroundColor">@color/white</item>
+        <!-- Label color in TRUE state and bar color FALSE and TRUE State -->
+        <item name="colorAccent">@color/drawer_icon_color</item>
+        <item name="colorControlNormal">@color/drawer_icon_color</item>
+        <item name="colorControlActivated">@color/drawer_icon_color</item>
+    </style>
+
+    <style name="MAutoCompleteTextView" parent="Widget.AppCompat.AutoCompleteTextView">
+        <!-- Hint color and label color in FALSE state -->
+        <item name="hintTextColor">@color/dark_gray</item>
+        <!-- Label color in TRUE state and bar color FALSE and TRUE State -->
+        <item name="colorAccent">@color/white</item>
+        <item name="colorControlNormal">@color/white</item>
+        <item name="colorControlActivated">@color/white</item>
+    </style>
+
+    <style name="MEditTextStyleWhite" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense">
+        <!-- Hint color and label color in FALSE state -->
+        <item name="boxStrokeColor">@color/focus_tint_white</item>
+        <item name="helperTextTextColor">@color/drawer_icon_color</item>
+        <item name="boxStrokeWidth">2dp</item>
+        <item name="boxBackgroundColor">@android:color/transparent</item>
+        <!-- Label color in TRUE state and bar color FALSE and TRUE State -->
+        <item name="colorAccent">@color/white</item>
+        <item name="colorControlNormal">@color/white</item>
+        <item name="colorControlActivated">@color/white</item>
+    </style>
+
+    <style name="ThemeDialog">
+        <item name="android:windowFrame">@null</item>
+        <item name="android:windowIsFloating">true</item>
+        <item name="android:windowContentOverlay">@null</item>
+        <item name="android:windowAnimationStyle">@android:style/Animation.Dialog</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:colorBackgroundCacheHint">@null</item>
+    </style>
+
+    <!-- Used only by the DB-config AlertDialog, as an experiment against the iMin
+         flicker report: MaterialComponents' default alert-dialog window animation
+         (fade + scale, driven by the theme's alertDialogTheme attribute) is heavier
+         to composite than a plain AppCompat dialog's. Dropping it to no animation
+         removes one plausible source of GPU-bound flicker on weak/older hardware
+         without changing anything about the dialog's content or behavior. -->
+    <style name="ConfigDialogTheme" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+        <item name="android:windowAnimationStyle">@null</item>
+    </style>
+
+    <style name="CustomCardViewStyle" parent="@style/Widget.MaterialComponents.CardView">
+        <item name="shapeAppearanceOverlay">@style/ShapeAppearanceOverlay_card_custom_corners</item>
+    </style>
+
+
+    <style name="ShapeAppearanceOverlay_card_custom_corners" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSizeTopRight">25dp</item>
+        <item name="cornerSizeTopLeft">25dp</item>
+        <item name="cornerSizeBottomRight">0dp</item>
+        <item name="cornerSizeBottomLeft">0dp</item>
+    </style>
+
+    <style name="Tab_Theme" parent="Widget.Design.TabLayout">
+        <!-- Customize your theme here. -->
+        <item name="tabIndicatorColor">@color/colorPrimary</item>
+        <item name="tabIndicatorHeight">4dp</item>
+        <item name="tabBackground">@drawable/bg_tab</item>
+        <item name="tabSelectedTextColor">@color/colorPrimary</item>
+    </style>
+
+    <style name="NumberPickerStyle">
+        <item name="android:textSize">22dp</item>
+        <item name="android:textColorPrimary">@color/dark_gray</item>
+        <item name="android:colorControlNormal" tools:targetApi="lollipop">@color/black</item>
+    </style>
+    <style name="AppTheme.AppBarOverlay" parent="ThemeOverlay.AppCompat.Dark.ActionBar" />
+
+</resources>

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Debug builds only: allow plain http:// so the app can reach the local FastAPI backend
+     on the emulator (10.0.2.2) or on a dev machine's LAN IP. Release builds use
+     src/main/res/xml/network_security_config.xml, which only allows https. -->
+<network-security-config>
+    <base-config cleartextTrafficPermitted="true">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

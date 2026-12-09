@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:background="@color/screen_bg"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <include
+        layout="@layout/header"
+        android:id="@+id/top_lay" />
+    <LinearLayout
+        android:id="@+id/laySearch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@+id/top_lay"
+        android:padding="10dp"
+        android:orientation="vertical">
+        <uae.synergia.delivery_techsys.utils.ui.RegularButton
+            android:id="@+id/date"
+            android:visibility="visible"
+            android:layout_gravity="center"
+            android:text="@string/date"
+            app:cornerRadius="15dp"
+            android:backgroundTint="@color/grey_active"
+            android:backgroundTintMode="src_atop"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+        </uae.synergia.delivery_techsys.utils.ui.RegularButton>
+
+        <androidx.cardview.widget.CardView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            app:cardBackgroundColor="@color/white"
+            app:cardCornerRadius="15dp"
+            app:contentPadding="10dp">
+
+            <androidx.appcompat.widget.AppCompatAutoCompleteTextView
+                android:id="@+id/etSearch"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:background="@null"
+                android:backgroundTintMode="src_atop"
+                android:hint="@string/enter_customer_name"
+                android:imeOptions="actionSearch"
+                android:inputType="text"
+                android:fontFamily="@font/robotomedium"
+                android:textColor="@color/dark_gray"
+                android:textColorHint="@color/dark_gray"
+                android:textCursorDrawable="@drawable/cursor"
+                android:textSize="18sp" />
+        </androidx.cardview.widget.CardView>
+
+
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/search"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:layout_gravity="right"
+            android:layout_marginTop="5dp"
+            android:text="@string/hint_search"
+            android:fontFamily="@font/robotomedium"
+            android:textSize="12sp"
+            app:backgroundTint="@null"
+            app:backgroundTintMode="src_atop">
+        </com.google.android.material.button.MaterialButton>
+    </LinearLayout>
+
+
+</LinearLayout>

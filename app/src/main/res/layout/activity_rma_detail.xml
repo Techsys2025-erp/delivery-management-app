@@ -1,0 +1,351 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/screen_bg">
+
+    <include
+        android:id="@+id/header"
+        layout="@layout/header" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_below="@+id/header">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="8dp"
+            android:paddingEnd="8dp"
+            android:paddingBottom="16dp">
+
+            <!-- Customer info card -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="3dp"
+                app:cardUseCompatPadding="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <!-- Avatar + Name row -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal">
+
+                        <de.hdodenhof.circleimageview.CircleImageView
+                            android:id="@+id/customer_avatar"
+                            android:layout_width="55dp"
+                            android:layout_height="55dp"
+                            android:src="@drawable/user_pic"
+                            app:civ_border_color="@color/gery_inactive"
+                            app:civ_border_width="1dp" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/customer_name"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_marginStart="12dp"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/robotomedium"
+                            android:text="Nesto Hypermarket"
+                            android:textColor="@color/theme_text_color"
+                            android:textSize="18sp"
+                            android:textStyle="bold" />
+
+                    </LinearLayout>
+
+                    <!-- Pick / Deliver button - only one is ever visible: Deliver replaces Pick once picked -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp"
+                        android:orientation="horizontal">
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_pick"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="1"
+                            android:fontFamily="@font/robotomedium"
+                            android:text="@string/pick"
+                            android:textColor="@color/white"
+                            android:textSize="13sp"
+                            android:textAllCaps="false"
+                            app:backgroundTint="@color/theme_text_color"
+                            app:cornerRadius="6dp" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btn_deliver"
+                            android:layout_width="0dp"
+                            android:layout_height="40dp"
+                            android:layout_weight="1"
+                            android:visibility="gone"
+                            android:fontFamily="@font/robotomedium"
+                            android:text="@string/deliver_btn"
+                            android:textColor="@color/white"
+                            android:textSize="13sp"
+                            app:backgroundTint="@color/orange_inactive"
+                            app:cornerRadius="6dp" />
+
+                    </LinearLayout>
+
+                    <!-- Divider -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="14dp"
+                        android:layout_marginBottom="10dp"
+                        android:background="@color/gery_inactive" />
+
+                    <!-- Details row 1: Doc No | Date | Contact Person -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="horizontal"
+                        android:weightSum="3">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Doc No"
+                                android:textColor="@color/gray"
+                                android:textSize="11sp"
+                                android:fontFamily="@font/robotomedium" />
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/doc_no"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="C-001"
+                                android:textColor="@color/theme_text_color"
+                                android:textSize="13sp"
+                                android:fontFamily="@font/robotomedium" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Date"
+                                android:textColor="@color/gray"
+                                android:textSize="11sp"
+                                android:fontFamily="@font/robotomedium" />
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/doc_date"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="02/07/2026"
+                                android:textColor="@color/theme_text_color"
+                                android:textSize="13sp"
+                                android:fontFamily="@font/robotomedium" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/contact_person"
+                                android:textColor="@color/gray"
+                                android:textSize="11sp"
+                                android:fontFamily="@font/robotomedium" />
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/contact_person"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Namshid"
+                                android:textColor="@color/theme_text_color"
+                                android:textSize="13sp"
+                                android:fontFamily="@font/robotomedium" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                    <!-- Details row 2: Mobile No | Address -->
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="10dp"
+                        android:orientation="horizontal"
+                        android:weightSum="2">
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Mobile No"
+                                android:textColor="@color/gray"
+                                android:textSize="11sp"
+                                android:fontFamily="@font/robotomedium" />
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/mobile_no"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="0521452145"
+                                android:textColor="@color/theme_text_color"
+                                android:textSize="13sp"
+                                android:fontFamily="@font/robotomedium" />
+                        </LinearLayout>
+
+                        <LinearLayout
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            android:orientation="vertical">
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="Address"
+                                android:textColor="@color/gray"
+                                android:textSize="11sp"
+                                android:fontFamily="@font/robotomedium" />
+                            <androidx.appcompat.widget.AppCompatTextView
+                                android:id="@+id/address"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="2dp"
+                                android:text="Arab Mall Sharjah"
+                                android:textColor="@color/theme_text_color"
+                                android:textSize="13sp"
+                                android:fontFamily="@font/robotomedium" />
+                        </LinearLayout>
+
+                    </LinearLayout>
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+            <!-- ORDER LINE section -->
+            <androidx.appcompat.widget.AppCompatTextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginStart="4dp"
+                android:layout_marginBottom="6dp"
+                android:text="@string/order_line"
+                android:textColor="@color/gray"
+                android:textSize="12sp"
+                android:fontFamily="@font/robotomedium"
+                android:textStyle="bold"
+                android:letterSpacing="0.05" />
+
+            <!-- Order line item card -->
+            <androidx.cardview.widget.CardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:cardBackgroundColor="@color/white"
+                app:cardCornerRadius="12dp"
+                app:cardElevation="3dp"
+                app:cardUseCompatPadding="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical"
+                    android:padding="12dp">
+
+                    <!-- Item name -->
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/item_name"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/robotomedium"
+                        android:text="Mobile Printer BIXOLON 4&quot; Thermal Mobile, USB"
+                        android:textColor="@color/theme_text_color"
+                        android:textSize="14sp"
+                        android:textStyle="bold" />
+
+                    <!-- Divider -->
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:layout_marginTop="8dp"
+                        android:layout_marginBottom="6dp"
+                        android:background="@color/gery_inactive" />
+
+                    <!-- Item code -->
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/item_code"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/robotomedium"
+                        android:text="SPP-R410iK"
+                        android:textColor="@color/orange_colour"
+                        android:textSize="12sp" />
+
+                    <!-- Qty issued -->
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/qty_issued"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/robotomedium"
+                        android:text="Qty Issued : 1"
+                        android:textColor="@color/dark_gray"
+                        android:textSize="12sp" />
+
+                    <!-- Serial No -->
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/serial_no"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/robotomedium"
+                        android:text="Serial No : -"
+                        android:textColor="@color/dark_gray"
+                        android:textSize="12sp" />
+
+                    <!-- Remarks -->
+                    <androidx.appcompat.widget.AppCompatTextView
+                        android:id="@+id/remarks"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="4dp"
+                        android:fontFamily="@font/robotomedium"
+                        android:text="Remarks : -"
+                        android:textColor="@color/dark_gray"
+                        android:textSize="12sp" />
+
+                </LinearLayout>
+
+            </androidx.cardview.widget.CardView>
+
+        </LinearLayout>
+
+    </androidx.core.widget.NestedScrollView>
+
+</RelativeLayout>

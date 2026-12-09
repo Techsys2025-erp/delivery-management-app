@@ -1,0 +1,193 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:layout_gravity="center"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:background="@color/colorPrimary"
+        android:layout_height="wrap_content">
+        <ImageView
+            android:padding="10dp"
+            android:layout_marginLeft="5dp"
+            android:layout_centerVertical="true"
+            android:id="@+id/back"
+            app:srcCompat="@drawable/ic_arrow_back_white"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <uae.synergia.delivery_techsys.utils.ui.TextViewBold
+            android:id="@+id/title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:fontFamily="@font/open_sans_regular"
+            android:padding="5dp"
+            android:text="@string/add_configuration"
+            android:textColor="@color/white" />
+
+    </RelativeLayout>
+    <LinearLayout
+        android:padding="10dp"
+        android:orientation="vertical"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content">
+
+        <uae.synergia.delivery_techsys.utils.ui.TextInputLayout
+            android:layout_marginTop="20dp"
+            android:id="@+id/api_url_layout"
+            android:imeOptions="actionNext"
+            style="@style/MEditTextStyle_Black"
+            android:hint="@string/api_base_url"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <uae.synergia.delivery_techsys.utils.ui.TextInputEditText
+                android:fontFamily="@font/open_sans_regular"
+                android:imeOptions="actionNext"
+                android:textCursorDrawable="@drawable/cursor"
+                android:inputType="textUri"
+                android:id="@+id/api_url_ed"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </uae.synergia.delivery_techsys.utils.ui.TextInputLayout>
+
+        <uae.synergia.delivery_techsys.utils.ui.TextInputLayout
+            android:layout_marginTop="20dp"
+            android:id="@+id/url_layout"
+            android:imeOptions="actionNext"
+            style="@style/MEditTextStyle_Black"
+            android:hint="@string/hint_service_link"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <uae.synergia.delivery_techsys.utils.ui.TextInputEditText
+                android:fontFamily="@font/open_sans_regular"
+                android:imeOptions="actionNext"
+                android:textCursorDrawable="@drawable/cursor"
+                android:inputType="textWebEditText"
+                android:id="@+id/url_ed"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </uae.synergia.delivery_techsys.utils.ui.TextInputLayout>
+
+
+        <uae.synergia.delivery_techsys.utils.ui.TextInputLayout
+            android:layout_marginTop="20dp"
+            android:id="@+id/port_layout"
+            android:imeOptions="actionNext"
+            style="@style/MEditTextStyle_Black"
+            android:hint="@string/server_port"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <uae.synergia.delivery_techsys.utils.ui.TextInputEditText
+                android:fontFamily="@font/open_sans_regular"
+                android:imeOptions="actionNext"
+                android:textCursorDrawable="@drawable/cursor"
+                android:inputType="number"
+                android:id="@+id/server_port"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </uae.synergia.delivery_techsys.utils.ui.TextInputLayout>
+
+
+        <uae.synergia.delivery_techsys.utils.ui.TextInputLayout
+            android:layout_marginTop="20dp"
+            android:id="@+id/user_layout"
+            android:imeOptions="actionNext"
+            style="@style/MEditTextStyle_Black"
+            android:hint="@string/server_user"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <uae.synergia.delivery_techsys.utils.ui.TextInputEditText
+                android:fontFamily="@font/open_sans_regular"
+                android:imeOptions="actionNext"
+                android:textCursorDrawable="@drawable/cursor"
+                android:inputType="textWebEditText"
+                android:id="@+id/server_user"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </uae.synergia.delivery_techsys.utils.ui.TextInputLayout>
+
+
+        <uae.synergia.delivery_techsys.utils.ui.TextInputLayout
+            android:layout_marginTop="20dp"
+            android:id="@+id/password_layout"
+            android:imeOptions="actionNext"
+            style="@style/MEditTextStyle_Black"
+            android:hint="@string/server_pass"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <uae.synergia.delivery_techsys.utils.ui.TextInputEditText
+                android:fontFamily="@font/open_sans_regular"
+                android:imeOptions="actionNext"
+                android:textCursorDrawable="@drawable/cursor"
+                android:inputType="textWebEditText"
+                android:id="@+id/server_pass"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </uae.synergia.delivery_techsys.utils.ui.TextInputLayout>
+
+        <uae.synergia.delivery_techsys.utils.ui.TextInputLayout
+            android:layout_marginTop="20dp"
+            android:id="@+id/db_layout"
+            android:imeOptions="actionNext"
+            style="@style/MEditTextStyle_Black"
+            android:hint="@string/database"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <uae.synergia.delivery_techsys.utils.ui.TextInputEditText
+                android:fontFamily="@font/open_sans_regular"
+                android:imeOptions="actionNext"
+                android:textCursorDrawable="@drawable/cursor"
+                android:inputType="textWebEditText"
+                android:id="@+id/database"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </uae.synergia.delivery_techsys.utils.ui.TextInputLayout>
+
+
+        <uae.synergia.delivery_techsys.utils.ui.TextInputLayout
+            android:layout_marginTop="20dp"
+            android:id="@+id/map_api_layout"
+            android:imeOptions="actionNext"
+            style="@style/MEditTextStyle_Black"
+            android:hint="@string/map_api"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <uae.synergia.delivery_techsys.utils.ui.TextInputEditText
+                android:fontFamily="@font/open_sans_regular"
+                android:imeOptions="actionNext"
+                android:textCursorDrawable="@drawable/cursor"
+                android:inputType="textWebEditText"
+                android:id="@+id/map_api"
+                android:text=""
+                android:layout_width="match_parent"
+                android:layout_height="match_parent" />
+        </uae.synergia.delivery_techsys.utils.ui.TextInputLayout>
+
+
+        <uae.synergia.delivery_techsys.utils.ui.RegularButton
+            android:layout_marginTop="10dp"
+            android:id="@+id/save"
+            android:layout_gravity="right"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:backgroundTint="@color/colorPrimary"
+            app:backgroundTintMode="src_atop"
+            android:gravity="center"
+            android:text="@string/save"
+            android:textColor="@color/white"
+            android:fontFamily="@font/open_sans_semi_bold"
+            android:stateListAnimator="@null"
+            app:elevation="0dp" />
+    </LinearLayout>
+
+</LinearLayout>
