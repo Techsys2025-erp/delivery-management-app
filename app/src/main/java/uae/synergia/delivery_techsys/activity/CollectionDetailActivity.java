@@ -216,10 +216,12 @@ public class CollectionDetailActivity extends BaseActivity implements BaseViewHe
         dialog.setCanceledOnTouchOutside(false);
         dialog.show();
         title.setText(getString(R.string.collect));
+        // The proof photo is mandatory for every collection (see Submit), so its section is always shown;
+        // before, it only appeared for cheques and a cash collection could never be submitted.
+        cheque_img_lay.setVisibility(View.VISIBLE);
         if(!TextUtils.isEmpty(collection.getCtype())&&collection.getCtype().equalsIgnoreCase("Q")) {
             cheque_number_lay.setVisibility(View.VISIBLE);
             cheque_date_ed.setVisibility(View.VISIBLE);
-            cheque_img_lay.setVisibility(View.VISIBLE);
         }
 
         back.setOnClickListener(new View.OnClickListener() {
@@ -320,6 +322,7 @@ public class CollectionDetailActivity extends BaseActivity implements BaseViewHe
                 // Proof image and signature are both mandatory, always - not just for cheque collections
                 if(imageArray==null){
                     upload_photo.setError(getString(R.string.image_mandatory));
+                    Toast.makeText(CollectionDetailActivity.this, getString(R.string.image_mandatory), Toast.LENGTH_SHORT).show();
                     LogHelper.log(CollectionDetailActivity.this, LogHelper.ACTION_COLLECT, collection.getDocNumber(),
                             collection.getCustomerName(), preference.getUserName(),
                             LogHelper.STATUS_FAILURE, "Validation failed: proof image not captured");
