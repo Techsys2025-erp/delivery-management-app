@@ -438,11 +438,11 @@ public class MainDashboardActivity extends BaseActivity implements HomeViewHelpe
 
         count_delivery.setText("" + total_delivery);
         count_delivered.setText("" + total_delivered);
-        count_collected.setText("Total Collected : " + total_collected);
+        count_collected.setText("" + total_collected);
         count_pending.setText("" + total_pending);
-        count_overdue.setText("Total Overdue Deliveries : " + total_overdue);
+        count_overdue.setText("" + total_overdue);
         count_collection.setText("" + total_collection);
-        count_col_pending.setText("Total Collection Pending " + total_col_pending);
+        count_col_pending.setText("" + total_col_pending);
         if (Constants.SHOW_RMA)
             loadRmaCounts();
     }

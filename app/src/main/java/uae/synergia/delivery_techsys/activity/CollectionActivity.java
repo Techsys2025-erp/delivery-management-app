@@ -100,6 +100,11 @@ public class CollectionActivity extends BaseActivity implements HomeViewHelper {
                 report.setVisibility(View.VISIBLE);
             }
         }
+        TextView screenTitle = findViewById(R.id.title);
+        if (screenTitle != null) {
+            String st = state == null ? "" : state;
+            screenTitle.setText(st.contains("collected") ? "Collected" : st.contains("pending") ? "Pending Collections" : "All Collections");
+        }
 
         viewModel.loadCollectionList();
         viewModel.getCollection().observe(this, collections -> {

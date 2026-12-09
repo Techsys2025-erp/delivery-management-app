@@ -1,982 +1,808 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@color/screen_bg"
+    android:background="@color/ui_bg"
     android:layoutDirection="ltr"
-    xmlns:android="http://schemas.android.com/apk/res/android"
     android:orientation="vertical">
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/app_bar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:theme="@style/AppTheme.AppBarOverlay">
+        android:background="@color/ui_navy"
+        android:theme="@style/AppTheme.AppBarOverlay"
+        app:elevation="0dp">
 
         <androidx.appcompat.widget.Toolbar
             android:id="@+id/toolbar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="@drawable/home_top_background"
-            android:backgroundTint="@color/colorPrimary"
+            android:background="@color/ui_navy"
             android:minHeight="?attr/actionBarSize"
-            app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
-            app:popupTheme="@style/ThemeOverlay.AppCompat.Light">
+            app:contentInsetStart="16dp"
+            app:popupTheme="@style/ThemeOverlay.AppCompat.Light"
+            app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
+
             <LinearLayout
-                android:orientation="horizontal"
-                android:weightSum="1"
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content">
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:weightSum="1">
 
                 <androidx.appcompat.widget.AppCompatImageView
                     android:layout_width="0dp"
+                    android:layout_height="28dp"
                     android:layout_weight="0.4"
-                    android:layout_height="30dp"
+                    android:adjustViewBounds="true"
+                    android:scaleType="fitStart"
                     android:src="@drawable/ic_logo_main" />
 
                 <androidx.appcompat.widget.AppCompatImageView
                     android:id="@+id/org_logo"
                     android:layout_width="0dp"
-                    android:layout_weight="0.4"
-                    android:layout_height="30dp" />
+                    android:layout_height="28dp"
+                    android:layout_weight="0.4" />
 
                 <ImageButton
                     android:id="@+id/ibMenu"
                     android:layout_width="0dp"
+                    android:layout_height="40dp"
+                    android:layout_marginEnd="6dp"
                     android:layout_weight="0.2"
-                    android:layout_height="wrap_content"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    app:srcCompat="@drawable/ic_move_vert"
                     android:contentDescription="@string/more_options"
-                    android:layout_alignParentEnd="true"
-                    android:layout_marginRight="10dp"
-                    android:layout_centerVertical="true" />
+                    app:srcCompat="@drawable/ic_move_vert" />
             </LinearLayout>
-
         </androidx.appcompat.widget.Toolbar>
     </com.google.android.material.appbar.AppBarLayout>
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scrollView"
-        android:layout_below="@+id/app_bar"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="match_parent"
+        android:layout_below="@+id/app_bar"
+        android:fillViewport="true">
+
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="15sp"
-            android:visibility="visible"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingBottom="12dp">
 
+            <!-- greeting on the navy header -->
             <LinearLayout
-                android:orientation="horizontal"
-                android:weightSum="2"
                 android:layout_width="match_parent"
-                android:layout_height="match_parent">
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_ui_header"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:paddingStart="20dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="64dp">
 
                 <LinearLayout
                     android:layout_width="0dp"
-                    android:layout_weight="1.8"
                     android:layout_height="wrap_content"
-                    android:visibility="visible"
+                    android:layout_weight="1"
                     android:orientation="vertical">
+
                     <androidx.appcompat.widget.AppCompatTextView
                         android:id="@+id/user_name"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/red_active"
-                        android:textSize="18sp"
-                        android:textStyle="bold"
-                        android:paddingLeft="20dp"
-                        android:text="">
-
-                    </androidx.appcompat.widget.AppCompatTextView>
+                        android:fontFamily="@font/poppins_bold"
+                        android:maxLines="2"
+                        android:text=""
+                        android:textColor="@color/white"
+                        android:textSize="19sp" />
 
                     <androidx.appcompat.widget.AppCompatTextView
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:textColor="@color/gray"
-                        android:textSize="15sp"
-                        android:paddingLeft="20dp"
-                        android:text="@string/have_a_wonderful_day">
-
-                    </androidx.appcompat.widget.AppCompatTextView>
-
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/poppins_regular"
+                        android:text="@string/have_a_wonderful_day"
+                        android:textColor="#C9D6E8"
+                        android:textSize="13sp" />
                 </LinearLayout>
 
                 <de.hdodenhof.circleimageview.CircleImageView
                     android:id="@+id/ivUser"
-                    android:layout_width="50dp"
-                    android:layout_height="50dp"
-                    android:scaleType="centerCrop"
+                    android:layout_width="58dp"
+                    android:layout_height="58dp"
+                    android:layout_marginStart="12dp"
                     android:src="@drawable/user_pic"
-                    app:civ_border_color="@color/white"
-                    app:civ_border_width="1dp" />
+                    app:civ_border_color="@color/ui_orange"
+                    app:civ_border_width="2dp" />
             </LinearLayout>
 
-
+            <!-- time + location card overlapping the header -->
             <com.google.android.material.card.MaterialCardView
+                style="@style/UiCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                app:cardBackgroundColor="@color/white"
-                app:cardCornerRadius="15dp"
-                app:cardElevation="5dp"
-                style="@style/CardView"
-                app:cardUseCompatPadding="true">
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="-48dp"
+                android:layout_marginEnd="16dp"
+                app:cardElevation="6dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:padding="5dp"
-                    android:orientation="vertical">
+                    android:orientation="vertical"
+                    android:padding="16dp">
+
                     <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:weightSum="2"
+                        android:gravity="center_vertical"
                         android:orientation="horizontal">
-                        <LinearLayout
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/time"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:fontFamily="@font/poppins_bold"
+                            android:includeFontPadding="false"
+                            android:textColor="@color/ui_navy"
+                            android:textSize="24sp" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/today_date"
                             android:layout_width="0dp"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="3dp"
+                            android:layout_marginStart="12dp"
                             android:layout_weight="1"
-                            android:orientation="vertical"
-                            android:padding="5dp">
-
-                            <androidx.appcompat.widget.AppCompatTextView
-                                android:id="@+id/time"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:textColor="@color/dark_gray"
-                                android:textStyle="bold"
-                                android:textSize="15sp"/>
-                            <androidx.appcompat.widget.AppCompatTextView
-                                android:id="@+id/today_date"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:textColor="@color/dark_gray"
-                                android:textSize="13sp"/>
-                        </LinearLayout>
-
-                        <LinearLayout
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="3dp"
-                            android:layout_weight="1"
-                            android:layout_gravity="center"
-                            android:orientation="vertical"
-                            android:padding="5dp">
-
-
-
-                        </LinearLayout>
-
-
+                            android:fontFamily="@font/poppins_medium"
+                            android:gravity="end"
+                            android:textColor="@color/ui_muted"
+                            android:textSize="13sp" />
                     </LinearLayout>
 
-                    <androidx.appcompat.widget.AppCompatTextView
+                    <LinearLayout
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:maxLines="1"
-                        android:layout_marginStart="5dp"
-                        android:text="@string/my_location"
-                        android:textColor="@color/light_gray"
-                        android:textStyle="bold"
-                        android:textSize="12sp" />
-
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="40dp"
-                        android:layout_marginTop="0dp"
-                        android:background="@drawable/ic_rectangle_239"
-                        android:backgroundTint="@color/grey_active"
-                        android:padding="10dp">
+                        android:layout_marginTop="12dp"
+                        android:background="@drawable/bg_ui_chip"
+                        android:backgroundTint="@color/ui_navy_soft"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        android:paddingStart="12dp"
+                        android:paddingTop="8dp"
+                        android:paddingEnd="12dp"
+                        android:paddingBottom="8dp">
 
                         <androidx.appcompat.widget.AppCompatImageView
                             android:id="@+id/icon_location"
-                            android:layout_width="20dp"
-                            android:layout_height="20dp"
-                            android:background="@drawable/location_pin" />
+                            android:layout_width="18dp"
+                            android:layout_height="18dp"
+                            app:srcCompat="@drawable/location_pin"
+                            app:tint="@color/ui_orange" />
+
                         <TextView
                             android:id="@+id/location_name"
-                            android:layout_width="wrap_content"
+                            android:layout_width="0dp"
                             android:layout_height="wrap_content"
                             android:layout_marginStart="8dp"
-                            android:layout_toEndOf="@id/icon_location"
+                            android:layout_weight="1"
+                            android:ellipsize="end"
+                            android:fontFamily="@font/poppins_regular"
+                            android:hint="@string/my_location"
+                            android:maxLines="2"
                             android:text=""
-                            android:textSize="13sp"
-                            android:textColor="@color/theme_text_color" />
-
-                    </RelativeLayout>
+                            android:textColor="@color/ui_text"
+                            android:textColorHint="@color/ui_muted"
+                            android:textSize="12sp" />
+                    </LinearLayout>
                 </LinearLayout>
-
-
             </com.google.android.material.card.MaterialCardView>
-
-
-            <androidx.appcompat.widget.AppCompatTextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:paddingStart="10dp"
-                android:paddingTop="8dp"
-                android:paddingBottom="2dp"
-                android:text="@string/sales"
-                android:textColor="@color/theme_text_color"
-                android:textSize="28sp"
-                android:textStyle="bold" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:weightSum="3"
-                android:padding="5dp"
+                android:layout_marginStart="18dp"
+                android:layout_marginTop="22dp"
+                android:layout_marginBottom="4dp"
+                android:gravity="center_vertical"
                 android:orientation="horizontal">
-                <RelativeLayout
-                    android:id="@+id/all_delivery"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="5dp"
-                    android:layout_weight="1"
-                    android:padding="5dp"
-                    android:visibility="visible"
-                    android:background="@drawable/ic_rectangle_2"
-                    android:backgroundTint="@color/holo_green_light">
 
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="5dp">
+                <View
+                    android:layout_width="4dp"
+                    android:layout_height="18dp"
+                    android:background="@drawable/bg_ui_section_bar" />
 
-                        <androidx.appcompat.widget.AppCompatImageView
-                            android:layout_width="33dp"
-                            android:layout_height="35dp"
-                            android:layout_gravity="center"
-                            android:layout_marginTop="5dp"
-                            android:tint="@color/holo_green_light"
-                            app:srcCompat="@drawable/vehciles" />
-                        <androidx.appcompat.widget.AppCompatTextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:lineSpacingExtra="@dimen/dashboard_linespace"
-                            android:text="@string/total_delivery"
-                            android:paddingLeft="5dp"
-                            android:paddingRight="5dp"
-                            android:textColor="@color/dark_gray"
-                            android:textSize="11sp" />
-
-                        <FrameLayout
-                            android:layout_width="50dp"
-                            android:layout_height="30dp"
-                            android:layout_gravity="center"
-                            android:background="@drawable/square_shape1"
-                            android:backgroundTint="@color/holo_green_light"
-                            android:padding="5dp">
-
-                            <androidx.appcompat.widget.AppCompatTextView
-                                android:id="@+id/count_delivery"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:gravity="center"
-                                android:textStyle="bold"
-                                android:textColor="@color/white"
-                                android:textSize="12sp" />
-                        </FrameLayout>
-
-                    </LinearLayout>
-                </RelativeLayout>
-                <RelativeLayout
-                    android:id="@+id/all_delivered"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="5dp"
-                    android:layout_weight="1"
-                    android:padding="5dp"
-                    android:visibility="visible"
-                    android:background="@drawable/ic_rectangle_2"
-                    android:backgroundTint="@color/red_active">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="5dp">
-
-                        <androidx.appcompat.widget.AppCompatImageView
-                            android:layout_width="33dp"
-                            android:layout_height="35dp"
-                            android:layout_gravity="center"
-                            android:layout_marginTop="5dp"
-                            android:tint="@color/red_active"
-                            app:srcCompat="@drawable/vehciles" />
-                        <androidx.appcompat.widget.AppCompatTextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:lineSpacingExtra="@dimen/dashboard_linespace"
-                            android:text="@string/total_delivered"
-                            android:paddingLeft="5dp"
-                            android:paddingRight="5dp"
-                            android:textColor="@color/dark_gray"
-                            android:textSize="11sp" />
-
-                        <FrameLayout
-                            android:layout_width="50dp"
-                            android:layout_height="30dp"
-                            android:layout_gravity="center"
-                            android:background="@drawable/square_shape1"
-                            android:backgroundTint="@color/red_active"
-                            android:padding="5dp">
-
-                            <androidx.appcompat.widget.AppCompatTextView
-                                android:id="@+id/count_delivered"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:gravity="center"
-                                android:textStyle="bold"
-                                android:textColor="@color/white"
-                                android:textSize="12sp" />
-                        </FrameLayout>
-
-                    </LinearLayout>
-                </RelativeLayout>
-
-                <RelativeLayout
-                    android:id="@+id/all_pending"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="5dp"
-                    android:layout_weight="1"
-                    android:padding="5dp"
-                    android:visibility="visible"
-                    android:background="@drawable/ic_rectangle_2"
-                    android:backgroundTint="@color/colorPrimary">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="5dp">
-
-                        <androidx.appcompat.widget.AppCompatImageView
-                            android:layout_width="35dp"
-                            android:layout_height="35dp"
-                            android:layout_gravity="center"
-                            android:layout_marginTop="5dp"
-                            app:srcCompat="@drawable/vehciles"
-                            android:tint="@color/colorPrimary"/>
-                        <androidx.appcompat.widget.AppCompatTextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:lineSpacingExtra="@dimen/dashboard_linespace"
-                            android:text="@string/total_pending"
-                            android:paddingLeft="5dp"
-                            android:paddingRight="5dp"
-                            android:textColor="@color/dark_gray"
-                            android:textSize="11sp" />
-
-                        <FrameLayout
-                            android:layout_width="50dp"
-                            android:layout_height="30dp"
-                            android:layout_gravity="center"
-                            android:background="@drawable/square_shape1"
-                            android:backgroundTint="@color/colorPrimary"
-                            android:padding="5dp">
-
-                            <androidx.appcompat.widget.AppCompatTextView
-                                android:id="@+id/count_pending"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:gravity="center"
-                                android:textStyle="bold"
-                                android:textColor="@color/white"
-                                android:textSize="12sp" />
-                        </FrameLayout>
-
-                    </LinearLayout>
-                </RelativeLayout>
-
-
+                <androidx.appcompat.widget.AppCompatTextView
+                    style="@style/UiSectionTitle"
+                    android:layout_marginStart="8dp"
+                    android:text="Deliveries" />
             </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/all_delivery"
+                    style="@style/UiCard"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_margin="6dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <FrameLayout
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:background="@drawable/bg_ui_circle"
+                            android:backgroundTint="@color/ui_navy_soft">
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                app:srcCompat="@drawable/vehciles"
+                                app:tint="@color/ui_navy" />
+                        </FrameLayout>
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/count_delivery"
+                            style="@style/UiTileNumber"
+                            android:layout_marginTop="12dp"
+                            android:text="0"
+                            android:textColor="@color/ui_navy" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/UiTileLabel"
+                            android:layout_marginTop="2dp"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:text="@string/total_delivery" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/all_delivered"
+                    style="@style/UiCard"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_margin="6dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <FrameLayout
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:background="@drawable/bg_ui_circle"
+                            android:backgroundTint="@color/ui_green_soft">
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                app:srcCompat="@drawable/vehciles"
+                                app:tint="@color/ui_green" />
+                        </FrameLayout>
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/count_delivered"
+                            style="@style/UiTileNumber"
+                            android:layout_marginTop="12dp"
+                            android:text="0"
+                            android:textColor="@color/ui_green" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/UiTileLabel"
+                            android:layout_marginTop="2dp"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:text="@string/total_delivered" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/all_pending"
+                    style="@style/UiCard"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_margin="6dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <FrameLayout
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:background="@drawable/bg_ui_circle"
+                            android:backgroundTint="@color/ui_orange_soft">
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                app:srcCompat="@drawable/vehciles"
+                                app:tint="@color/ui_orange" />
+                        </FrameLayout>
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/count_pending"
+                            style="@style/UiTileNumber"
+                            android:layout_marginTop="12dp"
+                            android:text="0"
+                            android:textColor="@color/ui_orange" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/UiTileLabel"
+                            android:layout_marginTop="2dp"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:text="@string/total_pending" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/all_overdue_delivery"
+                style="@style/UiCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="6dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="14dp">
+
+                    <FrameLayout
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_ui_circle"
+                        android:backgroundTint="@color/ui_red_soft">
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
+                            android:layout_gravity="center"
+                            app:srcCompat="@drawable/vehciles"
+                            app:tint="@color/ui_red" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/UiTileLabel"
+                            android:text="@string/over_due_deliveries" />
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/count_overdue"
+                            style="@style/UiTileNumber"
+                            android:layout_marginTop="2dp"
+                            android:text="0"
+                            android:textColor="@color/ui_red" />
+                    </LinearLayout>
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        app:srcCompat="@drawable/ic_keyboard_arrow_right_black_24dp"
+                        app:tint="@color/ui_muted" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
             <LinearLayout
                 android:id="@+id/rma_section"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-            <androidx.appcompat.widget.AppCompatTextView
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="18dp"
+                android:layout_marginTop="22dp"
+                android:layout_marginBottom="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="4dp"
+                    android:layout_height="18dp"
+                    android:background="@drawable/bg_ui_section_bar" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    style="@style/UiSectionTitle"
+                    android:layout_marginStart="8dp"
+                    android:text="@string/rma" />
+            </LinearLayout>
+
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:paddingStart="10dp"
-                android:paddingTop="8dp"
-                android:paddingBottom="2dp"
-                android:text="@string/rma"
-                android:textColor="@color/theme_text_color"
-                android:textSize="28sp"
-                android:textStyle="bold" />
+                android:paddingEnd="10dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/all_rma"
+                    style="@style/UiCard"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_margin="6dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <FrameLayout
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:background="@drawable/bg_ui_circle"
+                            android:backgroundTint="@color/ui_navy_soft">
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                app:srcCompat="@drawable/vehciles"
+                                app:tint="@color/ui_navy" />
+                        </FrameLayout>
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/rma_count_jobs"
+                            style="@style/UiTileNumber"
+                            android:layout_marginTop="12dp"
+                            android:text="0"
+                            android:textColor="@color/ui_navy" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/UiTileLabel"
+                            android:layout_marginTop="2dp"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:text="@string/total_jobs" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/all_rma_done"
+                    style="@style/UiCard"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_margin="6dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <FrameLayout
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:background="@drawable/bg_ui_circle"
+                            android:backgroundTint="@color/ui_green_soft">
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                app:srcCompat="@drawable/vehciles"
+                                app:tint="@color/ui_green" />
+                        </FrameLayout>
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/rma_count_done"
+                            style="@style/UiTileNumber"
+                            android:layout_marginTop="12dp"
+                            android:text="0"
+                            android:textColor="@color/ui_green" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/UiTileLabel"
+                            android:layout_marginTop="2dp"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:text="@string/action_done" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/all_rma_pending"
+                    style="@style/UiCard"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_margin="6dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <FrameLayout
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:background="@drawable/bg_ui_circle"
+                            android:backgroundTint="@color/ui_orange_soft">
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                app:srcCompat="@drawable/vehciles"
+                                app:tint="@color/ui_orange" />
+                        </FrameLayout>
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/rma_count_pending"
+                            style="@style/UiTileNumber"
+                            android:layout_marginTop="12dp"
+                            android:text="0"
+                            android:textColor="@color/ui_orange" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/UiTileLabel"
+                            android:layout_marginTop="2dp"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:text="@string/action_pending" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="18dp"
+                android:layout_marginTop="22dp"
+                android:layout_marginBottom="4dp"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <View
+                    android:layout_width="4dp"
+                    android:layout_height="18dp"
+                    android:background="@drawable/bg_ui_section_bar" />
+
+                <androidx.appcompat.widget.AppCompatTextView
+                    style="@style/UiSectionTitle"
+                    android:layout_marginStart="8dp"
+                    android:text="Collections" />
+            </LinearLayout>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/all_collection"
+                style="@style/UiCard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_marginTop="6dp"
+                android:layout_marginEnd="16dp"
+                android:layout_marginBottom="6dp"
+                android:clickable="true"
+                android:focusable="true">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="14dp">
+
+                    <FrameLayout
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:background="@drawable/bg_ui_circle"
+                        android:backgroundTint="@color/ui_orange_soft">
+
+                        <androidx.appcompat.widget.AppCompatImageView
+                            android:layout_width="26dp"
+                            android:layout_height="26dp"
+                            android:layout_gravity="center"
+                            app:srcCompat="@drawable/collection"
+                            app:tint="@color/ui_orange" />
+                    </FrameLayout>
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="14dp"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/UiTileLabel"
+                            android:text="@string/total_collection" />
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/count_collection"
+                            style="@style/Widget.MaterialComponents.Button.TextButton"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:clickable="false"
+                            android:focusable="false"
+                            android:fontFamily="@font/poppins_bold"
+                            android:gravity="start|center_vertical"
+                            android:includeFontPadding="false"
+                            android:insetTop="0dp"
+                            android:insetBottom="0dp"
+                            android:minWidth="0dp"
+                            android:minHeight="0dp"
+                            android:padding="0dp"
+                            android:text="0"
+                            android:textColor="@color/ui_orange"
+                            android:textSize="26sp" />
+                    </LinearLayout>
+
+                    <androidx.appcompat.widget.AppCompatImageView
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        app:srcCompat="@drawable/ic_keyboard_arrow_right_black_24dp"
+                        app:tint="@color/ui_muted" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:paddingStart="10dp"
+                android:paddingEnd="10dp"
+                android:orientation="horizontal">
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/all_collected"
+                    style="@style/UiCard"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_margin="6dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <FrameLayout
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:background="@drawable/bg_ui_circle"
+                            android:backgroundTint="@color/ui_green_soft">
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                app:srcCompat="@drawable/collection"
+                                app:tint="@color/ui_green" />
+                        </FrameLayout>
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/count_collected"
+                            style="@style/UiTileNumber"
+                            android:layout_marginTop="12dp"
+                            android:text="0"
+                            android:textColor="@color/ui_green" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/UiTileLabel"
+                            android:layout_marginTop="2dp"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:text="@string/total_collected" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/all_col_pending"
+                    style="@style/UiCard"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:layout_margin="6dp"
+                    android:clickable="true"
+                    android:focusable="true">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="14dp">
+
+                        <FrameLayout
+                            android:layout_width="42dp"
+                            android:layout_height="42dp"
+                            android:background="@drawable/bg_ui_circle"
+                            android:backgroundTint="@color/ui_red_soft">
+
+                            <androidx.appcompat.widget.AppCompatImageView
+                                android:layout_width="22dp"
+                                android:layout_height="22dp"
+                                android:layout_gravity="center"
+                                app:srcCompat="@drawable/collection"
+                                app:tint="@color/ui_red" />
+                        </FrameLayout>
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            android:id="@+id/count_col_pending"
+                            style="@style/UiTileNumber"
+                            android:layout_marginTop="12dp"
+                            android:text="0"
+                            android:textColor="@color/ui_red" />
+
+                        <androidx.appcompat.widget.AppCompatTextView
+                            style="@style/UiTileLabel"
+                            android:layout_marginTop="2dp"
+                            android:maxLines="1"
+                            android:ellipsize="end"
+                            android:text="@string/total_pending" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+            </LinearLayout>
 
             <View
                 android:layout_width="match_parent"
-                android:layout_height="2dp"
-                android:layout_marginStart="10dp"
-                android:layout_marginEnd="10dp"
-                android:background="@color/colorPrimary" />
+                android:layout_height="0dp"
+                android:layout_weight="1" />
 
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:weightSum="3"
-                android:padding="5dp"
-                android:orientation="horizontal">
-
-                <RelativeLayout
-                    android:id="@+id/all_rma"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="5dp"
-                    android:layout_weight="1"
-                    android:padding="5dp"
-                    android:background="@drawable/ic_rectangle_2"
-                    android:backgroundTint="@color/holo_green_light">
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="5dp">
-                        <androidx.appcompat.widget.AppCompatImageView
-                            android:layout_width="33dp"
-                            android:layout_height="35dp"
-                            android:layout_gravity="center"
-                            android:layout_marginTop="5dp"
-                            android:tint="@color/holo_green_light"
-                            app:srcCompat="@drawable/vehciles" />
-                        <androidx.appcompat.widget.AppCompatTextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:lineSpacingExtra="@dimen/dashboard_linespace"
-                            android:text="@string/total_jobs"
-                            android:paddingLeft="5dp"
-                            android:paddingRight="5dp"
-                            android:textColor="@color/dark_gray"
-                            android:textSize="11sp" />
-                        <FrameLayout
-                            android:layout_width="50dp"
-                            android:layout_height="30dp"
-                            android:layout_gravity="center"
-                            android:background="@drawable/square_shape1"
-                            android:backgroundTint="@color/holo_green_light"
-                            android:padding="5dp">
-                            <androidx.appcompat.widget.AppCompatTextView
-                                android:id="@+id/rma_count_jobs"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:gravity="center"
-                                android:textStyle="bold"
-                                android:textColor="@color/white"
-                                android:textSize="12sp"
-                                android:text="0" />
-                        </FrameLayout>
-                    </LinearLayout>
-                </RelativeLayout>
-
-                <RelativeLayout
-                    android:id="@+id/all_rma_done"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="5dp"
-                    android:layout_weight="1"
-                    android:padding="5dp"
-                    android:background="@drawable/ic_rectangle_2"
-                    android:backgroundTint="@color/red_active">
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="5dp">
-                        <androidx.appcompat.widget.AppCompatImageView
-                            android:layout_width="33dp"
-                            android:layout_height="35dp"
-                            android:layout_gravity="center"
-                            android:layout_marginTop="5dp"
-                            android:tint="@color/red_active"
-                            app:srcCompat="@drawable/vehciles" />
-                        <androidx.appcompat.widget.AppCompatTextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:lineSpacingExtra="@dimen/dashboard_linespace"
-                            android:text="@string/action_done"
-                            android:paddingLeft="5dp"
-                            android:paddingRight="5dp"
-                            android:textColor="@color/dark_gray"
-                            android:textSize="11sp" />
-                        <FrameLayout
-                            android:layout_width="50dp"
-                            android:layout_height="30dp"
-                            android:layout_gravity="center"
-                            android:background="@drawable/square_shape1"
-                            android:backgroundTint="@color/red_active"
-                            android:padding="5dp">
-                            <androidx.appcompat.widget.AppCompatTextView
-                                android:id="@+id/rma_count_done"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:gravity="center"
-                                android:textStyle="bold"
-                                android:textColor="@color/white"
-                                android:textSize="12sp"
-                                android:text="0" />
-                        </FrameLayout>
-                    </LinearLayout>
-                </RelativeLayout>
-
-                <RelativeLayout
-                    android:id="@+id/all_rma_pending"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_margin="5dp"
-                    android:layout_weight="1"
-                    android:padding="5dp"
-                    android:background="@drawable/ic_rectangle_2"
-                    android:backgroundTint="@color/colorPrimary">
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="5dp">
-                        <androidx.appcompat.widget.AppCompatImageView
-                            android:layout_width="35dp"
-                            android:layout_height="35dp"
-                            android:layout_gravity="center"
-                            android:layout_marginTop="5dp"
-                            app:srcCompat="@drawable/vehciles"
-                            android:tint="@color/colorPrimary"/>
-                        <androidx.appcompat.widget.AppCompatTextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:lineSpacingExtra="@dimen/dashboard_linespace"
-                            android:text="@string/action_pending"
-                            android:paddingLeft="5dp"
-                            android:paddingRight="5dp"
-                            android:textColor="@color/dark_gray"
-                            android:textSize="11sp" />
-                        <FrameLayout
-                            android:layout_width="50dp"
-                            android:layout_height="30dp"
-                            android:layout_gravity="center"
-                            android:background="@drawable/square_shape1"
-                            android:backgroundTint="@color/colorPrimary"
-                            android:padding="5dp">
-                            <androidx.appcompat.widget.AppCompatTextView
-                                android:id="@+id/rma_count_pending"
-                                android:layout_width="match_parent"
-                                android:layout_height="match_parent"
-                                android:gravity="center"
-                                android:textStyle="bold"
-                                android:textColor="@color/white"
-                                android:textSize="12sp"
-                                android:text="0" />
-                        </FrameLayout>
-                    </LinearLayout>
-                </RelativeLayout>
-
-            </LinearLayout>
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:orientation="horizontal"
-                android:padding="5dp"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent">
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/all_overdue_delivery"
-                    android:layout_width="0dp"
-                    android:layout_height="85dp"
-                    android:layout_margin="5dp"
-                    android:layout_weight="1"
-                    app:cardCornerRadius="2dp"
-                    android:background="@color/white">
-                    <LinearLayout
-                        android:layout_width="10sp"
-                        android:layout_height="match_parent"
-                        android:background="@drawable/vertical_line"
-                        android:backgroundTint="@color/holo_red_light"
-                        android:layout_marginStart="-5dp"
-                        android:orientation="horizontal" />
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="5dp">
-
-                        <androidx.appcompat.widget.AppCompatImageView
-                            android:layout_width="35dp"
-                            android:layout_height="25dp"
-                            android:layout_gravity="center"
-                            android:layout_marginTop="5dp"
-                            app:tint="@color/primaryDarkColor"
-                            app:srcCompat="@drawable/vehciles" />
-
-                        <androidx.appcompat.widget.AppCompatTextView
-                            android:id="@+id/count_overdue"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:gravity="center"
-                            android:textStyle="bold"
-                            android:lineSpacingExtra="@dimen/dashboard_linespace"
-                            android:text="@string/over_due_deliveries"
-                            android:paddingLeft="5dp"
-                            android:paddingRight="5dp"
-                            android:textColor="@color/dark_gray"
-                            android:textSize="15sp" />
-
-
-                    </LinearLayout>
-                </androidx.cardview.widget.CardView>
-
-
-            </LinearLayout>
-
-            <LinearLayout
-                android:orientation="horizontal"
-                android:weightSum="2"
-                android:padding="5dp"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent">
-
-                <androidx.cardview.widget.CardView
-                    android:id="@+id/all_collection"
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_margin="5dp"
-                    android:layout_height="match_parent"
-                    app:cardBackgroundColor="@color/white">
-                    <LinearLayout
-                        android:layout_width="10sp"
-                        android:layout_height="match_parent"
-                        android:background="@drawable/vertical_line"
-                        android:backgroundTint="@color/orange_active"
-                        android:layout_marginStart="-5dp"
-                        android:orientation="horizontal" />
-
-                    <RelativeLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:orientation="vertical">
-
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:layout_marginStart="20dp"
-                            android:layout_marginTop="10sp"
-                            android:layout_marginEnd="20dp"
-                            android:layout_marginBottom="20dp"
-                            android:orientation="vertical"
-                            android:padding="5dp">
-
-                            <androidx.appcompat.widget.AppCompatTextView
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:gravity="center"
-                                android:lineSpacingExtra="@dimen/dashboard_linespace"
-                                android:paddingLeft="5dp"
-                                android:paddingRight="5dp"
-                                android:text="@string/total_collection"
-                                android:textColor="@color/dark_gray"
-                                android:textSize="15sp"
-                                android:textStyle="bold" />
-
-                            <androidx.appcompat.widget.AppCompatImageView
-                                android:layout_width="35dp"
-                                android:layout_height="25dp"
-                                android:layout_gravity="center"
-                                android:layout_marginTop="5dp"
-                                app:srcCompat="@drawable/collection"
-                                app:tint="@color/orange_colour" />
-
-                            <com.google.android.material.button.MaterialButton
-                                android:id="@+id/count_collection"
-                                android:layout_width="match_parent"
-                                android:layout_height="45dp"
-                                android:layout_marginLeft="10sp"
-                                android:layout_marginRight="10sp"
-                                android:background="@drawable/ic_rectangle_239"
-                                android:gravity="center"
-                                android:text=""
-                                android:textColor="@color/green_active"
-                                android:textSize="15sp"
-                                android:textStyle="bold"
-                                app:backgroundTint="@color/green_active"
-                                app:cornerRadius="15dp">
-
-                            </com.google.android.material.button.MaterialButton>
-
-
-                        </LinearLayout>
-
-
-                    </RelativeLayout>
-
-
-                </androidx.cardview.widget.CardView>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_weight="1"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical">
-                    <androidx.cardview.widget.CardView
-                        android:id="@+id/all_collected"
-                        android:layout_width="match_parent"
-                        android:layout_margin="5dp"
-                        android:layout_height="wrap_content"
-                        android:background="@color/white">
-                        <LinearLayout
-                            android:layout_width="10dp"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/vertical_line"
-                            android:backgroundTint="@color/holo_blue_bright"
-                            android:layout_marginStart="-5dp"
-                            android:orientation="horizontal" />
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:padding="5dp">
-
-                            <androidx.appcompat.widget.AppCompatImageView
-                                android:layout_width="35dp"
-                                android:layout_height="25dp"
-                                android:layout_gravity="center"
-                                android:layout_marginTop="5dp"
-                                app:tint="@color/blue_active"
-                                app:srcCompat="@drawable/collection" />
-                            <androidx.appcompat.widget.AppCompatTextView
-                                android:id="@+id/count_collected"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="10dp"
-                                android:gravity="center"
-                                android:textStyle="bold"
-                                android:lineSpacingExtra="@dimen/dashboard_linespace"
-                                android:text="@string/total_collected"
-                                android:paddingLeft="5dp"
-                                android:paddingRight="5dp"
-                                android:textColor="@color/dark_gray"
-                                android:textSize="12sp" />
-
-
-                        </LinearLayout>
-                    </androidx.cardview.widget.CardView>
-
-                    <androidx.cardview.widget.CardView
-                        android:id="@+id/all_col_pending"
-                        android:layout_width="match_parent"
-                        android:layout_margin="5dp"
-                        android:layout_height="wrap_content"
-                        android:background="@color/white">
-                        <LinearLayout
-                            android:layout_width="10dp"
-                            android:layout_height="match_parent"
-                            android:background="@drawable/vertical_line"
-                            android:backgroundTint="@color/holo_green_light"
-                            android:layout_marginStart="-5dp"
-                            android:orientation="horizontal" />
-                        <LinearLayout
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:orientation="vertical"
-                            android:padding="5dp">
-
-                            <androidx.appcompat.widget.AppCompatImageView
-                                android:layout_width="35dp"
-                                android:layout_height="25dp"
-                                android:layout_gravity="center"
-                                android:layout_marginTop="5dp"
-                                app:tint="@color/green_inactive"
-                                app:srcCompat="@drawable/collection" />
-
-                            <androidx.appcompat.widget.AppCompatTextView
-                                android:id="@+id/count_col_pending"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="10dp"
-                                android:gravity="center"
-                                android:textStyle="bold"
-                                android:lineSpacingExtra="@dimen/dashboard_linespace"
-                                android:text="@string/total_pending"
-                                android:paddingLeft="5dp"
-                                android:paddingRight="5dp"
-                                android:textColor="@color/dark_gray"
-                                android:textSize="12sp" />
-
-
-                        </LinearLayout>
-                    </androidx.cardview.widget.CardView>
-                </LinearLayout>
-
-
-
-
-            </LinearLayout>
             <androidx.appcompat.widget.AppCompatImageView
                 android:layout_width="match_parent"
-                android:layout_height="wrap_content"
+                android:layout_height="36dp"
                 android:layout_gravity="center"
-                android:padding="5dp"
+                android:layout_marginTop="18dp"
+                android:alpha="0.8"
                 android:src="@drawable/powered_by" />
         </LinearLayout>
     </androidx.core.widget.NestedScrollView>
-
-<!--    <LinearLayout-->
-<!--        android:layout_width="match_parent"-->
-<!--        android:layout_height="wrap_content"-->
-<!--        android:orientation="vertical"-->
-<!--        android:layout_below="@+id/layout">-->
-<!--        <androidx.cardview.widget.CardView-->
-<!--            android:id="@+id/delivery"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="100dp"-->
-<!--            android:layout_margin="25dp"-->
-<!--            android:layout_weight="1"-->
-<!--            app:cardCornerRadius="2dp"-->
-<!--            android:background="@color/white">-->
-<!--            <LinearLayout-->
-<!--                android:layout_width="10sp"-->
-<!--                android:layout_height="match_parent"-->
-<!--                android:background="@drawable/vertical_line"-->
-<!--                android:backgroundTint="@color/red_active"-->
-<!--                android:layout_marginStart="-5dp"-->
-<!--                android:orientation="horizontal" />-->
-<!--            <LinearLayout-->
-<!--                android:layout_width="match_parent"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:orientation="vertical"-->
-<!--                android:padding="5dp">-->
-
-
-<!--                <androidx.appcompat.widget.AppCompatImageView-->
-<!--                    android:layout_width="35dp"-->
-<!--                    android:layout_height="35dp"-->
-<!--                    android:layout_gravity="center"-->
-<!--                    android:layout_marginTop="5dp"-->
-<!--                    app:srcCompat="@drawable/vehciles" />-->
-<!--                <androidx.appcompat.widget.AppCompatTextView-->
-<!--                    android:layout_width="match_parent"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:layout_marginTop="10dp"-->
-<!--                    android:gravity="center"-->
-<!--                    android:textStyle="bold"-->
-<!--                    android:lineSpacingExtra="@dimen/dashboard_linespace"-->
-<!--                    android:text=""-->
-<!--                    android:visibility="gone"-->
-<!--                    android:paddingLeft="5dp"-->
-<!--                    android:paddingRight="5dp"-->
-<!--                    android:textColor="@color/black"-->
-<!--                    android:textSize="11sp" />-->
-
-<!--                <androidx.appcompat.widget.AppCompatTextView-->
-<!--                    android:layout_width="match_parent"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:layout_marginTop="10dp"-->
-<!--                    android:gravity="center"-->
-<!--                    android:textStyle="bold"-->
-<!--                    android:lineSpacingExtra="@dimen/dashboard_linespace"-->
-<!--                    android:text="@string/delivery"-->
-<!--                    android:paddingLeft="5dp"-->
-<!--                    android:paddingRight="5dp"-->
-<!--                    android:textColor="@color/dark_gray"-->
-<!--                    android:textSize="15sp" />-->
-
-
-<!--            </LinearLayout>-->
-<!--        </androidx.cardview.widget.CardView>-->
-
-
-<!--        <androidx.cardview.widget.CardView-->
-<!--            android:id="@+id/collection"-->
-<!--            android:layout_width="match_parent"-->
-<!--            android:layout_height="100dp"-->
-<!--            android:layout_margin="25dp"-->
-<!--            android:layout_weight="1"-->
-<!--            app:cardCornerRadius="2dp"-->
-<!--            android:background="@color/white">-->
-<!--            <LinearLayout-->
-<!--                android:layout_width="10sp"-->
-<!--                android:layout_height="match_parent"-->
-<!--                android:background="@drawable/vertical_line"-->
-<!--                android:backgroundTint="@color/orange_active"-->
-<!--                android:layout_marginStart="-5dp"-->
-<!--                android:orientation="horizontal" />-->
-<!--            <LinearLayout-->
-<!--                android:layout_width="match_parent"-->
-<!--                android:layout_height="wrap_content"-->
-<!--                android:orientation="vertical"-->
-<!--                android:padding="5dp">-->
-
-
-<!--                <androidx.appcompat.widget.AppCompatImageView-->
-<!--                    android:layout_width="35dp"-->
-<!--                    android:layout_height="35dp"-->
-<!--                    android:layout_gravity="center"-->
-<!--                    android:layout_marginTop="5dp"-->
-<!--                    app:tint="@color/colorPrimary"-->
-<!--                    app:srcCompat="@drawable/collection" />-->
-<!--                <androidx.appcompat.widget.AppCompatTextView-->
-<!--                    android:layout_width="match_parent"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:layout_marginTop="10dp"-->
-<!--                    android:gravity="center"-->
-<!--                    android:textStyle="bold"-->
-<!--                    android:lineSpacingExtra="@dimen/dashboard_linespace"-->
-<!--                    android:text=""-->
-<!--                    android:visibility="gone"-->
-<!--                    android:paddingLeft="5dp"-->
-<!--                    android:paddingRight="5dp"-->
-<!--                    android:textColor="@color/black"-->
-<!--                    android:textSize="11sp" />-->
-
-<!--                <androidx.appcompat.widget.AppCompatTextView-->
-<!--                    android:layout_width="match_parent"-->
-<!--                    android:layout_height="wrap_content"-->
-<!--                    android:layout_marginTop="10dp"-->
-<!--                    android:gravity="center"-->
-<!--                    android:textStyle="bold"-->
-<!--                    android:lineSpacingExtra="@dimen/dashboard_linespace"-->
-<!--                    android:text="@string/collection"-->
-<!--                    android:paddingLeft="5dp"-->
-<!--                    android:paddingRight="5dp"-->
-<!--                    android:textColor="@color/dark_gray"-->
-<!--                    android:textSize="15sp" />-->
-
-
-<!--            </LinearLayout>-->
-<!--        </androidx.cardview.widget.CardView>-->
-
-
-<!--    </LinearLayout>-->
-
-
-
-
 </RelativeLayout>

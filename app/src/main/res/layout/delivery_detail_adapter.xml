@@ -38,8 +38,9 @@
                         android:maxLines="1"
                         android:padding="5dp"
                         android:text=""
-                        android:textColor="@color/theme_text_color"
-                        android:textSize="15sp" />
+                        android:textColor="@color/ui_text"
+                        android:fontFamily="@font/poppins_medium"
+                        android:textSize="14sp" />
 
                 </RelativeLayout>
 
@@ -60,7 +61,8 @@
                     android:maxLines="1"
                     android:padding="5dp"
                     android:text=""
-                    android:textColor="@color/red_inactive"
+                    android:textColor="@color/ui_orange"
+                    android:fontFamily="@font/poppins_medium"
                     android:textSize="12sp" />
                 <LinearLayout
                     android:layout_below="@+id/productName"
@@ -79,8 +81,9 @@
                         android:layout_height="wrap_content"
                         android:padding="5dp"
                         android:text=""
-                        android:textColor="@color/dark_gray"
-                        android:textSize="10sp" />
+                        android:textColor="@color/ui_muted"
+                        android:fontFamily="@font/poppins_regular"
+                        android:textSize="12sp" />
                     <uae.synergia.delivery_techsys.utils.ui.TextViewBold
                         android:id="@+id/amount"
                         android:layout_width="0dp"
@@ -90,8 +93,9 @@
                         android:visibility="visible"
                         android:padding="5dp"
                         android:text=""
-                        android:textColor="@color/red_active"
-                        android:textSize="10sp" />
+                        android:textColor="@color/ui_navy"
+                        android:fontFamily="@font/poppins_bold"
+                        android:textSize="13sp" />
 
                 </LinearLayout>
 

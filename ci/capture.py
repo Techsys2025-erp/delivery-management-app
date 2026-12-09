@@ -136,51 +136,48 @@ def main():
     sh('input swipe 540 600 540 1600 400')
     time.sleep(1)
 
-    # deliveries
-    if tap('all_pending', wait=4) or tap('all_delivery', wait=4):
+    def home():
+        for _ in range(4):
+            if find('all_delivery') or find('all_col_pending') or find('count_collection'):
+                return
+            back()
+
+    def go(rid):
+        home()
+        sh('input swipe 540 700 540 1700 300')
+        time.sleep(1)
+        for _ in range(3):
+            if find(rid):
+                return tap(rid, wait=4)
+            sh('input swipe 540 1700 540 900 400')
+            time.sleep(1.5)
+        return tap(rid, wait=4)
+
+    if go('all_pending'):
         shot('05_delivery_list')
-        if tap('inv_number', wait=4) or tap('customer', wait=4):
+        if tap('inv_number', wait=4):
             shot('06_delivery_detail')
-            sh('input swipe 540 1600 540 600 400')
+            sh('input swipe 540 1800 540 500 400')
             time.sleep(1.5)
-            shot('07_delivery_detail_scrolled')
-            back()
-        back()
-    if tap('all_overdue_delivery', wait=4):
+            shot('07_delivery_detail_expanded')
+    if go('all_overdue_delivery'):
         shot('08_overdue_list')
-        back()
-    if tap('all_delivered', wait=4):
+    if go('all_delivered'):
         shot('09_delivered_list')
-        back()
-
-    # collections
-    sh('input swipe 540 1600 540 600 400')
-    time.sleep(1.5)
-    if tap('all_col_pending', wait=4) or tap('all_collection', wait=4):
+    if go('all_col_pending'):
         shot('10_collection_list')
-        if tap('customer_name', wait=4) or tap('doc_number', wait=4):
+        if tap('customer_name', wait=4):
             shot('11_collection_detail')
-            sh('input swipe 540 1600 540 600 400')
-            time.sleep(1.5)
-            shot('12_collection_detail_scrolled')
-            back()
-        back()
-
-    # pick a delivery (assigned -> picked) and open the deliver form
-    sh('input swipe 540 600 540 1600 400')
-    time.sleep(1)
-    if tap('all_pending', wait=4) or tap('all_delivery', wait=4):
-        if tap(contains='INV/2026/5001', wait=4) or tap('inv_number', wait=4):
+            if tap('collect', wait=4):
+                shot('12_collect_form')
+    if go('all_pending'):
+        if tap(contains='INV/2026/5001', wait=4):
             if tap('state', wait=4):
-                allow_dialogs()
-                shot('13_after_pick_or_dialog')
-                tap(text='Yes', wait=4) or tap(text='OK', wait=4)
+                shot('13_pick_dialog')
+                tap(text='Yes', wait=4) or tap(text='YES', wait=4) or tap(text='OK', wait=4)
                 shot('14_after_pick')
                 if tap('state', wait=4):
                     shot('15_deliver_form')
-                    sh('input swipe 540 1600 540 600 400')
-                    time.sleep(1.5)
-                    shot('16_deliver_form_scrolled')
 
     with open(os.path.join(OUT, 'capture.log'), 'w') as f:
         f.write('\n'.join(LOG) + '\n')

@@ -68,4 +68,19 @@
     <color name="holo_blue_bright">#ff00ddff</color>
     <color name="holo_orange_light">#ffffbb33</color>
     <color name="holo_red_light">#ffff4444</color>
+
+    <!-- UI refresh palette -->
+    <color name="ui_navy">#043B72</color>
+    <color name="ui_navy_dark">#02284F</color>
+    <color name="ui_navy_soft">#E7EEF7</color>
+    <color name="ui_orange">#F58220</color>
+    <color name="ui_orange_soft">#FFF1E4</color>
+    <color name="ui_green">#16A34A</color>
+    <color name="ui_green_soft">#E6F6EC</color>
+    <color name="ui_red">#E5484D</color>
+    <color name="ui_red_soft">#FDECEC</color>
+    <color name="ui_bg">#F2F5FA</color>
+    <color name="ui_text">#17213A</color>
+    <color name="ui_muted">#6B7690</color>
+    <color name="ui_line">#E6EBF2</color>
 </resources>

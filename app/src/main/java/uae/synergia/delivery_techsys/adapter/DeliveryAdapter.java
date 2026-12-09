@@ -112,9 +112,11 @@ public class DeliveryAdapter  extends PagedListAdapter<DeliveryDetail, DeliveryA
                 if (delivery.getDeliveryStatus().equalsIgnoreCase("picked")) {
                     holder.state.setVisibility(View.VISIBLE);
                     holder.state.setText("Picked");
+                    tintState(holder.state, R.color.ui_orange, R.color.ui_orange_soft);
                 } else if (delivery.getDeliveryStatus().equalsIgnoreCase("delivered")) {
                     holder.state.setVisibility(View.VISIBLE);
                     holder.state.setText("Delivered");
+                    tintState(holder.state, R.color.ui_green, R.color.ui_green_soft);
                 } else {
                     holder.state.setVisibility(View.GONE);
                 }
@@ -213,6 +215,13 @@ public class DeliveryAdapter  extends PagedListAdapter<DeliveryDetail, DeliveryA
 
     public void setNavigate(PublishSubject<Delivery> navigate) {
         this.navigate = navigate;
+    }
+
+    private static void tintState(TextView chip, int textColor, int bgColor) {
+        android.content.Context ctx = chip.getContext();
+        chip.setTextColor(androidx.core.content.ContextCompat.getColor(ctx, textColor));
+        androidx.core.view.ViewCompat.setBackgroundTintList(chip,
+                android.content.res.ColorStateList.valueOf(androidx.core.content.ContextCompat.getColor(ctx, bgColor)));
     }
 
     class SimpleViewHolder extends RecyclerView.ViewHolder {

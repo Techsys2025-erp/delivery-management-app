@@ -13,6 +13,38 @@
         <item name="colorPrimary">@color/colorPrimary</item>
         <item name="colorPrimaryDark">@color/colorPrimary</item>
         <item name="colorAccent">@color/colorPrimary</item>
+        <item name="android:statusBarColor">@color/ui_navy</item>
+        <item name="android:windowBackground">@color/ui_bg</item>
+    </style>
+
+    <!-- UI refresh -->
+    <style name="UiSectionTitle">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/poppins_bold</item>
+        <item name="android:textSize">18sp</item>
+        <item name="android:textColor">@color/ui_text</item>
+    </style>
+    <style name="UiCard">
+        <item name="cardCornerRadius">18dp</item>
+        <item name="cardElevation">3dp</item>
+        <item name="cardBackgroundColor">@color/white</item>
+        <item name="cardUseCompatPadding">false</item>
+        <item name="strokeWidth">0dp</item>
+    </style>
+    <style name="UiTileNumber">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/poppins_bold</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+    <style name="UiTileLabel">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textColor">@color/ui_muted</item>
     </style>
     <style name="MEditTextStyle" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox.Dense">
         <!-- Hint color and label color in FALSE state -->

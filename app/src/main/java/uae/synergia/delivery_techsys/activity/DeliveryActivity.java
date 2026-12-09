@@ -109,6 +109,12 @@ public class DeliveryActivity extends BaseActivity implements HomeViewHelper {
             }
         }
 
+        TextView screenTitle = findViewById(R.id.title);
+        if (screenTitle != null) {
+            String st = state == null ? "" : state;
+            screenTitle.setText(st.contains("delivered") ? "Delivered" : st.contains("overdue") ? "Overdue Deliveries"
+                    : st.contains("pending") ? "Pending Deliveries" : "All Deliveries");
+        }
         viewModel.loadDeliveryList();
         viewModel.getLiveData_().observe(this, new Observer<PagedList<DeliveryDetail>>() {
             @Override
