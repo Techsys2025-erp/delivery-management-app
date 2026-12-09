@@ -152,7 +152,15 @@ public final class OdooLegacyApi {
     /** Driver list for the admin's user picker (delivery managers only). */
     public static JsonArray users() throws IOException {
         JsonArray rows = new JsonArray();
-        for (JsonElement e : ApiClient.data(ApiClient.service().drivers()).getAsJsonArray()) {
+        JsonArray drivers;
+        try {
+            drivers = ApiClient.data(ApiClient.service().drivers()).getAsJsonArray();
+        } catch (ApiClient.ApiException e) {
+            if (e.status == 403)
+                return rows; // not a Delivery Manager: no driver picker, not an error
+            throw e;
+        }
+        for (JsonElement e : drivers) {
             JsonObject d = e.getAsJsonObject();
             JsonObject row = new JsonObject();
             row.addProperty("EmpCode", str(d, "login"));
@@ -193,15 +201,38 @@ public final class OdooLegacyApi {
      * Delivery completed. Returns 1 when saved (or already saved), 0 when the job no longer
      * exists / is not assigned to this driver - the same meaning as the old rows_updated.
      */
-    public static int updateDelivery(String invNo, String signatureUrl, String date, String imageUrl,
+    public static int updateDelivery(String invNo, String status, String signatureUrl, String date, String imageUrl,
                                      String chequeNo, String chequeDate, String collectionStatus,
                                      String deliveredTo, String mobile, String geoLocation) throws IOException {
         JsonObject job = findDelivery(invNo);
         if (job == null)
             return 0;
-        if ("done".equals(str(job, "state")))
+        String state = str(job, "state");
+        if ("done".equals(state))
             return 1;
         long id = job.get("id").getAsLong();
+        if ("picked".equalsIgnoreCase(status)) {
+            // First step: goods picked up from the warehouse -> job "In Progress" in Odoo.
+            if (!"assigned".equals(state))
+                return 1;
+            JsonObject pick = new JsonObject();
+            pick.addProperty("picked_from", "Warehouse");
+            putIso(pick, "picked_at", date);
+            if (!pick.has("picked_at"))
+                pick.addProperty("picked_at", nowIsoUtc());
+            putLatLng(pick, geoLocation);
+            try {
+                ApiClient.execute(ApiClient.service().startJob(id, pick));
+                return 1;
+            } catch (ApiClient.ApiException e) {
+                if (e.status == 404)
+                    return 0;
+                String now = jobState(id);
+                if ("in_progress".equals(now) || "done".equals(now))
+                    return 1;
+                throw e;
+            }
+        }
         JsonObject body = new JsonObject();
         body.addProperty("client_ref", "dlv-" + id + "-" + compact(date));
         body.addProperty("received_by", deliveredTo);
@@ -332,17 +363,22 @@ public final class OdooLegacyApi {
         row.addProperty("DnNumber", str(job, "delivery_order"));
         row.addProperty("expectedDelivery", str(job, "scheduled_date"));
         row.addProperty("CurCode", str(job, "currency"));
-        row.addProperty("AmounttoCollect", plain(toCollect));
+        // Shown as "Total Amount" on the delivery screen: amount to collect, else the invoice total.
+        // Collection itself is driven by CollectionYN, so this does not make the driver collect money.
+        double invoiceTotal = invoice != null ? num(invoice, "amount_total") : 0;
+        row.addProperty("AmounttoCollect", plain(toCollect > 0 ? toCollect : invoiceTotal));
         row.addProperty("ItemCode", line != null ? str(line, "product_code") : "");
         row.addProperty("ItemDesc", line != null ? firstNonEmpty(str(line, "description"), str(line, "product")) : "");
         row.addProperty("QtyIssue", line != null ? plain(num(line, "quantity")) : "0");
-        row.addProperty("NetTotal", invoice != null ? plain(num(invoice, "amount_total")) : "0");
+        // Line amount incl. tax (from the invoice / sale order); blank when Odoo has no price for it.
+        row.addProperty("NetTotal", line != null && !str(line, "amount").isEmpty() ? plain(num(line, "amount")) : "");
         row.addProperty("longitude", plainOrEmpty(job, "customer_longitude"));
         row.addProperty("latitude", plainOrEmpty(job, "customer_latitude"));
         row.addProperty("CollectionYN", toCollect > 0 ? "Y" : "N");
         row.addProperty("PaymentMethod", paymentType);
         row.addProperty("PaymentType", paymentType);
-        row.addProperty("DeliveryStatus", "done".equals(str(job, "state")) ? "delivered" : "");
+        String state = str(job, "state");
+        row.addProperty("DeliveryStatus", "done".equals(state) ? "delivered" : "in_progress".equals(state) ? "picked" : "");
         row.addProperty("DeliveryDate", localDateTime(str(job, "completed_at")));
         return row;
     }
@@ -620,6 +656,12 @@ public final class OdooLegacyApi {
         String iso = toIsoUtc(localDateTime);
         if (iso != null)
             body.addProperty(name, iso);
+    }
+
+    private static String nowIsoUtc() {
+        SimpleDateFormat out = new SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss'Z'", Locale.ENGLISH);
+        out.setTimeZone(TimeZone.getTimeZone("UTC"));
+        return out.format(new Date());
     }
 
     static String toIsoUtc(String local) {

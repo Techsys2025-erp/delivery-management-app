@@ -17,11 +17,11 @@ public final class RecordUpdateRepository {
     private RecordUpdateRepository() {
     }
 
-    /** @param status always "delivered" from the app; kept for the existing callers. */
+    /** @param status "picked" (first step: Pick button) or "delivered" (signature + photo). */
     public static int updateDelivery(String inv_no, String status, String signaturePath, String date,
                                      String imagePath, String c_no, String c_date, String collection_status,
                                      String delivered_to, String mob_no, String geoLocation) throws IOException {
-        return OdooLegacyApi.updateDelivery(inv_no, signaturePath, date, imagePath, c_no, c_date,
+        return OdooLegacyApi.updateDelivery(inv_no, status, signaturePath, date, imagePath, c_no, c_date,
                 collection_status, delivered_to, mob_no, geoLocation);
     }
 
