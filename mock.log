@@ -1,0 +1,8 @@
+mock: "GET /api/driver/v1/health HTTP/1.1" 200 -
+mock: "POST /api/driver/v1/auth/login HTTP/1.1" 200 -
+mock: "GET /api/driver/v1/jobs?offset=0&limit=500&state=assigned%2Cin_progress&detail=1&type=delivery HTTP/1.1" 200 -
+mock: "GET /api/driver/v1/jobs?offset=0&limit=500&state=assigned%2Cin_progress&detail=1&type=collection HTTP/1.1" 200 -
+mock: "GET /api/driver/v1/jobs?offset=0&limit=500&state=done&detail=1&type=collection&date_from=2026-10-10 HTTP/1.1" 200 -
+mock: "GET /api/driver/v1/jobs?offset=0&limit=500&state=done&detail=1&type=delivery&date_from=2026-10-10 HTTP/1.1" 200 -
+mock: "GET /api/driver/v1/drivers HTTP/1.1" 403 -
+mock: "GET /api/driver/v1/drivers HTTP/1.1" 403 -

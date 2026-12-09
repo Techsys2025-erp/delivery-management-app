@@ -1,0 +1,9 @@
+0: mResumedActivity: ActivityRecord{93549b8 u0 uae.synergia.delivery_techsys/.activity.LoginActivity t9}
+not found: id=all_overdue_delivery text=None contains=None
+dump len 29733 act mResumedActivity: ActivityRecord{5c99c26 u0 uae.synergia.delivery_techsys/.activity.MainDashboardActivity t9}
+not found: id=all_delivered text=None contains=None
+dump len 29733 act mResumedActivity: ActivityRecord{5c99c26 u0 uae.synergia.delivery_techsys/.activity.MainDashboardActivity t9}
+not found: id=all_col_pending text=None contains=None
+dump len 29733 act mResumedActivity: ActivityRecord{5c99c26 u0 uae.synergia.delivery_techsys/.activity.MainDashboardActivity t9}
+not found: id=all_pending text=None contains=None
+dump len 29733 act mResumedActivity: ActivityRecord{5c99c26 u0 uae.synergia.delivery_techsys/.activity.MainDashboardActivity t9}
