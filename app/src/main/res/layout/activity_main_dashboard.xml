@@ -270,7 +270,7 @@
                             android:layout_marginTop="2dp"
                             android:maxLines="1"
                             android:ellipsize="end"
-                            android:text="@string/total_delivery" />
+                            android:text="All" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -316,7 +316,7 @@
                             android:layout_marginTop="2dp"
                             android:maxLines="1"
                             android:ellipsize="end"
-                            android:text="@string/total_delivered" />
+                            android:text="Delivered" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -362,7 +362,7 @@
                             android:layout_marginTop="2dp"
                             android:maxLines="1"
                             android:ellipsize="end"
-                            android:text="@string/total_pending" />
+                            android:text="Pending" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
@@ -740,7 +740,7 @@
                             android:layout_marginTop="2dp"
                             android:maxLines="1"
                             android:ellipsize="end"
-                            android:text="@string/total_collected" />
+                            android:text="Collected" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -786,7 +786,7 @@
                             android:layout_marginTop="2dp"
                             android:maxLines="1"
                             android:ellipsize="end"
-                            android:text="@string/total_pending" />
+                            android:text="Pending" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>

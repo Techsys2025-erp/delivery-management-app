@@ -137,9 +137,14 @@ def main():
     time.sleep(1)
 
     def home():
-        for _ in range(4):
-            if find('all_delivery') or find('all_col_pending') or find('count_collection'):
+        for _ in range(6):
+            act = sh('dumpsys activity activities | grep -E "mResumedActivity"')
+            if 'MainDashboardActivity' in act:
                 return
+            if PKG not in act:
+                sh(f'monkey -p {PKG} -c android.intent.category.LAUNCHER 1')
+                time.sleep(8)
+                continue
             back()
 
     def go(rid):
