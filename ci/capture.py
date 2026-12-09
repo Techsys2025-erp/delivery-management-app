@@ -156,7 +156,11 @@ def main():
                 return tap(rid, wait=4)
             sh('input swipe 540 1700 540 900 400')
             time.sleep(1.5)
-        return tap(rid, wait=4)
+        ok = tap(rid, wait=4)
+        if not ok:
+            LOG.append('dump len %d act %s' % (len(dump()), sh('dumpsys activity activities | grep mResumedActivity').strip()))
+            shot('fail_' + rid)
+        return ok
 
     if go('all_pending'):
         shot('05_delivery_list')
