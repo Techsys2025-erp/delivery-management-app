@@ -396,7 +396,8 @@ public final class OdooLegacyApi {
         row.addProperty("CustomerCode", customerCode(customer));
         row.addProperty("CustomerName", str(customer, "name"));
         row.addProperty("Amount", plain(num(job, "amount_to_collect")));
-        row.addProperty("Ctype", paymentLabel(str(job, "expected_payment_method")));
+        // TechERP codes used by the collection screen and report: C = cash, Q = cheque.
+        row.addProperty("Ctype", "cheque".equals(str(job, "expected_payment_method")) ? "Q" : "C");
         row.addProperty("ChequeNo", str(job, "cheque_no"));
         row.addProperty("ChequeDate", str(job, "cheque_date"));
         row.addProperty("Remarks", str(job, "instructions"));
