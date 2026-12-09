@@ -31,8 +31,8 @@ android {
         applicationId "uae.synergia.delivery_techsys"
         minSdk 24
         targetSdk 34
-        versionCode 16
-        versionName "1.8"
+        versionCode 17
+        versionName "1.9-odoo"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 
@@ -40,10 +40,9 @@ android {
         buildConfigField "String", "UPLOAD_BASE_URL", "\"https://document.itunlockd.com/\""
 
         // Odoo 17 server (posmea) with the driver_delivery module; the app calls <this>/api/driver/v1/...
-        // TODO before release: put the posmea https URL here, e.g. "https://erp.example.com/".
         // Can be overridden at runtime from the login screen's config dialog (API Base URL).
         // Plain http only works for hosts allowed in res/xml/network_security_config.xml.
-        buildConfigField "String", "API_BASE_URL", "\"http://192.46.210.52:8002/\""
+        buildConfigField "String", "API_BASE_URL", "\"https://itunlockd.com/\""
         // Not used with Odoo (login returns a token instead); kept so existing references compile.
         buildConfigField "String", "API_KEY", "\"\""
     }

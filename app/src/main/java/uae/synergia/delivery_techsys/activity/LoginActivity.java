@@ -30,6 +30,7 @@ import uae.synergia.delivery_techsys.BaseActivity;
 import uae.synergia.delivery_techsys.BuildConfig;
 import uae.synergia.delivery_techsys.R;
 import uae.synergia.delivery_techsys.data.AccountPreference;
+import uae.synergia.delivery_techsys.data.remote.ApiClient;
 import uae.synergia.delivery_techsys.fragment.DbConfigDialogFragment;
 import uae.synergia.delivery_techsys.interfaces.MPreference;
 import uae.synergia.delivery_techsys.interfaces.viewhelper.LoginViewHelper;
@@ -133,18 +134,13 @@ public class LoginActivity extends BaseActivity implements LoginViewHelper {
         updateConnectedServerLabel();
     }
 
+    /** Shows which Odoo server the app talks to (API Base URL, default BuildConfig.API_BASE_URL). */
     private void updateConnectedServerLabel() {
-        String url = preference.getServerURL();
-        String port = preference.getServerPort();
-        if (TextUtils.isEmpty(url) || TextUtils.isEmpty(port)) {
-            tvConnectedServer.setText(getString(R.string.not_connected));
-            tvConnectedServer.setBackgroundResource(R.drawable.chip_bg_red);
-            tvConnectedServer.setTextColor(getResources().getColor(R.color.red_active));
-        } else {
-            tvConnectedServer.setText(getString(R.string.server_connected));
-            tvConnectedServer.setBackgroundResource(R.drawable.chip_bg_green);
-            tvConnectedServer.setTextColor(getResources().getColor(R.color.green_active));
-        }
+        String url = ApiClient.baseUrl();
+        String host = android.net.Uri.parse(url).getHost();
+        tvConnectedServer.setText("Server: " + (TextUtils.isEmpty(host) ? url : host));
+        tvConnectedServer.setBackgroundResource(R.drawable.chip_bg_green);
+        tvConnectedServer.setTextColor(getResources().getColor(R.color.green_active));
     }
 
     @Override
@@ -253,10 +249,6 @@ public class LoginActivity extends BaseActivity implements LoginViewHelper {
         }
         if (TextUtils.isEmpty(password)) {
             AlertUtil.errorSnackBar(LoginActivity.this, getString(R.string.empty_password));
-            return;
-        }
-        if (TextUtils.isEmpty(preference.getServerURL()) || TextUtils.isEmpty(preference.getServerPort())) {
-            AlertUtil.errorSnackBar(LoginActivity.this, getString(R.string.server_not_configured));
             return;
         }
         closeKeyboard(etPassword);

@@ -88,8 +88,14 @@ public class DbConfigDialogFragment extends DialogFragment {
         ImageView back = view.findViewById(R.id.back);
         Button save = view.findViewById(R.id.save);
 
-        // Backend REST API; blank falls back to BuildConfig.API_BASE_URL.
+        // Odoo server; blank falls back to BuildConfig.API_BASE_URL.
         api_url_ed.setText(ApiClient.baseUrl());
+        // The old direct SQL Server settings are not used with Odoo: hide them.
+        url_lay.setVisibility(View.GONE);
+        port_layout.setVisibility(View.GONE);
+        user_layout.setVisibility(View.GONE);
+        password_layout.setVisibility(View.GONE);
+        db_layout.setVisibility(View.GONE);
 
         if (!TextUtils.isEmpty(viewModel.getServerURL())) {
             title.setText(getString(R.string.edit_config));
@@ -148,26 +154,6 @@ public class DbConfigDialogFragment extends DialogFragment {
             String api = map_api.getText().toString();
             if (!TextUtils.isEmpty(apiUrl) && !apiUrl.startsWith("http://") && !apiUrl.startsWith("https://")) {
                 api_url_layout.setError(getString(R.string.invalid_api_url));
-                return;
-            }
-            if (TextUtils.isEmpty(url)) {
-                url_lay.setError(getString(R.string.empty_url));
-                return;
-            }
-            if (TextUtils.isEmpty(port)) {
-                port_layout.setError(getString(R.string.empty_port));
-                return;
-            }
-            if (TextUtils.isEmpty(user)) {
-                user_layout.setError(getString(R.string.empty_id));
-                return;
-            }
-            if (TextUtils.isEmpty(pass)) {
-                password_layout.setError(getString(R.string.empty_pass));
-                return;
-            }
-            if (TextUtils.isEmpty(db)) {
-                db_layout.setError(getString(R.string.empty_database));
                 return;
             }
 
