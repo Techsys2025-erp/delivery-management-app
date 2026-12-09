@@ -1,0 +1,170 @@
+To honour the JVM settings for this build a single-use Daemon process will be forked. For more on this, please refer to https://docs.gradle.org/8.4/userguide/gradle_daemon.html#sec:disabling_the_daemon in the Gradle documentation.
+Daemon will be stopped at the end of the build 
+Warning: SDK processing. This version only understands SDK XML versions up to 3 but an SDK XML file of version 4 was encountered. This can happen if you use versions of Android Studio and the command-line tools that were released at different times.
+> Task :app:preBuild UP-TO-DATE
+> Task :app:preDebugBuild UP-TO-DATE
+> Task :app:mergeDebugNativeDebugMetadata NO-SOURCE
+> Task :signature-pad:preBuild UP-TO-DATE
+> Task :signature-pad:preDebugBuild UP-TO-DATE
+> Task :signature-pad:dataBindingMergeDependencyArtifactsDebug
+> Task :signature-pad:generateDebugResValues
+> Task :signature-pad:generateDebugResources
+> Task :signature-pad:packageDebugResources
+> Task :signature-pad:dataBindingGenBaseClassesDebug
+> Task :signature-pad:dataBindingTriggerDebug
+> Task :app:generateDebugResValues
+> Task :signature-pad:javaPreCompileDebug
+> Task :signature-pad:parseDebugLocalResources
+> Task :app:generateDebugResources
+> Task :app:injectCrashlyticsMappingFileIdDebug
+> Task :app:processDebugGoogleServices
+> Task :SpinnerDatePickerLibs:preBuild UP-TO-DATE
+> Task :SpinnerDatePickerLibs:preDebugBuild UP-TO-DATE
+> Task :SpinnerDatePickerLibs:generateDebugResValues
+> Task :SpinnerDatePickerLibs:generateDebugResources
+> Task :signature-pad:generateDebugRFile
+> Task :SpinnerDatePickerLibs:packageDebugResources
+
+> Task :signature-pad:compileDebugJavaWithJavac
+Note: /home/runner/work/delivery-management-app/delivery-management-app/signature-pad/src/main/java/com/github/gcacace/signaturepad/views/SignaturePad.java uses or overrides a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:dataBindingMergeDependencyArtifactsDebug
+> Task :app:generateDebugBuildConfig
+> Task :SpinnerDatePickerLibs:writeDebugAarMetadata
+> Task :app:javaPreCompileDebug
+> Task :signature-pad:writeDebugAarMetadata
+> Task :app:mapDebugSourceSetPaths
+> Task :app:checkDebugAarMetadata
+> Task :app:createDebugCompatibleScreenManifests
+> Task :app:extractDeepLinksDebug
+> Task :signature-pad:extractDeepLinksDebug
+> Task :SpinnerDatePickerLibs:extractDeepLinksDebug
+> Task :signature-pad:compileDebugLibraryResources
+> Task :SpinnerDatePickerLibs:compileDebugLibraryResources
+> Task :SpinnerDatePickerLibs:parseDebugLocalResources
+
+> Task :signature-pad:processDebugManifest
+package="com.github.gcacace.signaturepad" found in source AndroidManifest.xml: /home/runner/work/delivery-management-app/delivery-management-app/signature-pad/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.github.gcacace.signaturepad" from the source AndroidManifest.xml: /home/runner/work/delivery-management-app/delivery-management-app/signature-pad/src/main/AndroidManifest.xml.
+
+> Task :SpinnerDatePickerLibs:processDebugManifest
+package="com.tsongkha.spinnerdatepicker" found in source AndroidManifest.xml: /home/runner/work/delivery-management-app/delivery-management-app/SpinnerDatePickerLibs/src/main/AndroidManifest.xml.
+Setting the namespace via the package attribute in the source AndroidManifest.xml is no longer supported, and the value is ignored.
+Recommendation: remove package="com.tsongkha.spinnerdatepicker" from the source AndroidManifest.xml: /home/runner/work/delivery-management-app/delivery-management-app/SpinnerDatePickerLibs/src/main/AndroidManifest.xml.
+
+> Task :app:mergeDebugResources
+> Task :SpinnerDatePickerLibs:generateDebugRFile
+> Task :app:dataBindingGenBaseClassesDebug
+
+> Task :app:processDebugMainManifest
+/home/runner/work/delivery-management-app/delivery-management-app/app/src/main/AndroidManifest.xml:34:5-161:19 Warning:
+	application@android:allowBackup was tagged at AndroidManifest.xml:34 to replace other declarations but no other declaration present
+/home/runner/work/delivery-management-app/delivery-management-app/app/src/main/AndroidManifest.xml:34:5-161:19 Warning:
+	application@android:supportsRtl was tagged at AndroidManifest.xml:34 to replace other declarations but no other declaration present
+/home/runner/work/delivery-management-app/delivery-management-app/app/src/main/AndroidManifest.xml:131:9-140:20 Warning:
+	provider#androidx.core.content.FileProvider@android:authorities was tagged at AndroidManifest.xml:131 to replace other declarations but no other declaration present
+
+> Task :app:processDebugManifest
+> Task :SpinnerDatePickerLibs:javaPreCompileDebug
+> Task :app:mergeDebugShaders
+> Task :signature-pad:bundleLibCompileToJarDebug
+
+> Task :SpinnerDatePickerLibs:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+
+> Task :app:compileDebugShaders NO-SOURCE
+> Task :app:generateDebugAssets UP-TO-DATE
+> Task :SpinnerDatePickerLibs:bundleLibCompileToJarDebug
+> Task :app:processDebugManifestForPackage
+> Task :signature-pad:mergeDebugShaders
+> Task :signature-pad:compileDebugShaders NO-SOURCE
+> Task :signature-pad:generateDebugAssets UP-TO-DATE
+> Task :signature-pad:packageDebugAssets
+> Task :SpinnerDatePickerLibs:mergeDebugShaders
+> Task :SpinnerDatePickerLibs:compileDebugShaders NO-SOURCE
+> Task :SpinnerDatePickerLibs:generateDebugAssets UP-TO-DATE
+> Task :SpinnerDatePickerLibs:packageDebugAssets
+> Task :app:mergeDebugAssets
+> Task :signature-pad:processDebugJavaRes
+> Task :SpinnerDatePickerLibs:processDebugJavaRes NO-SOURCE
+> Task :app:compressDebugAssets
+> Task :signature-pad:bundleLibRuntimeToDirDebug
+> Task :app:checkDebugDuplicateClasses
+> Task :SpinnerDatePickerLibs:bundleLibRuntimeToDirDebug
+> Task :app:processDebugResources
+
+> Task :app:compileDebugJavaWithJavac
+/home/runner/work/delivery-management-app/delivery-management-app/app/src/main/java/uae/synergia/delivery_techsys/data/local/database/MyDB.java:24: warning: Schema export directory is not provided to the annotation processor so we cannot export the schema. You can either provide `room.schemaLocation` annotation processor argument OR set exportSchema to false.
+public abstract class MyDB extends RoomDatabase {
+                ^
+
+> Task :app:desugarDebugFileDependencies
+
+> Task :app:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: Some input files use unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+1 warning
+
+> Task :app:processDebugJavaRes
+> Task :app:mergeDebugJavaResource
+> Task :app:mergeLibDexDebug
+> Task :app:dexBuilderDebug
+> Task :app:mergeDebugJniLibFolders
+> Task :signature-pad:mergeDebugJniLibFolders
+> Task :signature-pad:mergeDebugNativeLibs NO-SOURCE
+> Task :signature-pad:copyDebugJniLibsProjectOnly
+> Task :SpinnerDatePickerLibs:mergeDebugJniLibFolders
+> Task :SpinnerDatePickerLibs:mergeDebugNativeLibs NO-SOURCE
+> Task :SpinnerDatePickerLibs:copyDebugJniLibsProjectOnly
+> Task :app:mergeProjectDexDebug
+> Task :app:validateSigningDebug
+> Task :app:writeDebugAppMetadata
+> Task :app:writeDebugSigningConfigVersions
+> Task :signature-pad:stripDebugDebugSymbols NO-SOURCE
+> Task :signature-pad:copyDebugJniLibsProjectAndLocalJars
+> Task :app:mergeDebugNativeLibs
+> Task :signature-pad:extractDebugAnnotations
+> Task :signature-pad:extractDeepLinksForAarDebug
+> Task :signature-pad:mergeDebugGeneratedProguardFiles
+> Task :signature-pad:mergeDebugConsumerProguardFiles
+> Task :signature-pad:prepareDebugArtProfile
+> Task :signature-pad:prepareLintJarForPublish
+> Task :signature-pad:mergeDebugJavaResource
+> Task :SpinnerDatePickerLibs:stripDebugDebugSymbols NO-SOURCE
+> Task :signature-pad:syncDebugLibJars
+> Task :signature-pad:bundleDebugAar
+> Task :signature-pad:assembleDebug
+> Task :SpinnerDatePickerLibs:copyDebugJniLibsProjectAndLocalJars
+> Task :SpinnerDatePickerLibs:extractDebugAnnotations
+> Task :SpinnerDatePickerLibs:extractDeepLinksForAarDebug
+> Task :SpinnerDatePickerLibs:mergeDebugGeneratedProguardFiles
+> Task :SpinnerDatePickerLibs:mergeDebugConsumerProguardFiles
+
+> Task :app:stripDebugDebugSymbols
+Unable to strip the following libraries, packaging them as they are: libc++_shared.so, libjniPdfium.so, libmodft2.so, libmodpdfium.so, libmodpng.so.
+
+> Task :SpinnerDatePickerLibs:prepareDebugArtProfile
+> Task :SpinnerDatePickerLibs:prepareLintJarForPublish
+> Task :SpinnerDatePickerLibs:mergeDebugJavaResource
+> Task :SpinnerDatePickerLibs:syncDebugLibJars
+> Task :SpinnerDatePickerLibs:bundleDebugAar
+> Task :SpinnerDatePickerLibs:assembleDebug
+> Task :app:mergeExtDexDebug
+> Task :app:packageDebug
+> Task :app:createDebugApkListingFileRedirect
+> Task :app:assembleDebug
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/build-1796819868516.json
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.4/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 36s
+95 actionable tasks: 95 executed
