@@ -9,5 +9,8 @@
          Allow cleartext to that host only; remove this once it is served over https. -->
     <domain-config cleartextTrafficPermitted="true">
         <domain includeSubdomains="false">192.46.210.52</domain>
+        <!-- the phone itself (CI screenshot job, adb reverse) -->
+        <domain includeSubdomains="false">localhost</domain>
+        <domain includeSubdomains="false">127.0.0.1</domain>
     </domain-config>
 </network-security-config>

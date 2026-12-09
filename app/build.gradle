@@ -42,7 +42,8 @@ android {
         // Odoo 17 server (posmea) with the driver_delivery module; the app calls <this>/api/driver/v1/...
         // Can be overridden at runtime from the login screen's config dialog (API Base URL).
         // Plain http only works for hosts allowed in res/xml/network_security_config.xml.
-        buildConfigField "String", "API_BASE_URL", "\"https://itunlockd.com/\""
+        // -PapiBaseUrl=... overrides it (used by the CI screenshot job with a local mock server).
+        buildConfigField "String", "API_BASE_URL", "\"${project.findProperty('apiBaseUrl') ?: 'https://itunlockd.com/'}\""
         // Not used with Odoo (login returns a token instead); kept so existing references compile.
         buildConfigField "String", "API_KEY", "\"\""
     }

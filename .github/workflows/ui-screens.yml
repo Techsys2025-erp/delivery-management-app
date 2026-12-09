@@ -1,0 +1,75 @@
+name: UI screenshots
+
+# Builds the app against a local mock of the Odoo driver API, runs it on an emulator and
+# pushes screenshots to the "ui-screens" branch. Only for UI work; the real APK comes from build-apk.yml.
+on:
+  push:
+    branches: [ui-preview]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  screens:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Build debug APK (mock server)
+        run: |
+          chmod +x gradlew
+          ./gradlew --no-daemon assembleDebug -PapiBaseUrl=http://localhost:8000/
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Start mock Odoo API
+        run: |
+          nohup python3 ci/mock_odoo.py 8000 > mock.log 2>&1 &
+          sleep 2
+          curl -s localhost:8000/api/driver/v1/health
+
+      - name: Run on emulator and capture
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 30
+          target: google_apis
+          arch: x86_64
+          profile: pixel_4
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: |
+            adb reverse tcp:8000 tcp:8000
+            adb install -r -g app/build/outputs/apk/debug/app-debug.apk
+            adb shell settings put secure location_mode 3 || true
+            python3 ci/capture.py shots || true
+            adb logcat -d > shots/logcat.txt || true
+
+      - name: Publish screenshots
+        if: always()
+        run: |
+          mkdir -p shots
+          cp mock.log shots/ || true
+          cp -r shots /tmp/shots
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout --orphan ui-screens
+          git rm -rfq .
+          rm -rf ./* .gradle || true
+          cp /tmp/shots/* .
+          echo "From ${GITHUB_SHA} on $(date -u)" > INFO.txt
+          git add -A
+          git commit -m "UI screenshots for ${GITHUB_SHA::7}"
+          git push -f origin ui-screens
