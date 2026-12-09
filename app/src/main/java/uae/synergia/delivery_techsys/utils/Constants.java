@@ -6,7 +6,7 @@ public class Constants {
     public static final int MIN_DATA_LOAD_TIME_SECS = 20;
 
     // Feature flags: set to true to show the RMA section on the dashboard.
-    public static final boolean SHOW_RMA = false;
+    public static final boolean SHOW_RMA = true;
     public static final String TAG = "SynTrack";
     public static final String USER_LANG = "en_us";
     public static final int BARCODE_RECEIVED = 555;
