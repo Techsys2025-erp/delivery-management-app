@@ -31,8 +31,8 @@ android {
         applicationId "uae.synergia.delivery_techsys"
         minSdk 24
         targetSdk 34
-        versionCode 23
-        versionName "1.9.6-odoo"
+        versionCode 24
+        versionName "1.9.7-odoo"
 
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
 

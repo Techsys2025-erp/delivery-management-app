@@ -270,8 +270,9 @@ public class DeliveryDetailActivity extends BaseActivity implements BaseViewHelp
     @OnClick(R.id.state)
     public void state() {
         if(TextUtils.isEmpty(delivery.getDeliveryStatus())){
+            // send the driver's GPS with the pick-up too (stored on the job's pick-up leg in Odoo)
             UpdateRecordTask updateTask = new UpdateRecordTask(invoice_number, "picked", null,
-                    "", "", "", "", "", "", "", "");
+                    "", "", "", "", "", "", "", currentGeoLocation());
             updateTask.execute();
             showProgress();
         }else if(!TextUtils.isEmpty(delivery.getDeliveryStatus())
