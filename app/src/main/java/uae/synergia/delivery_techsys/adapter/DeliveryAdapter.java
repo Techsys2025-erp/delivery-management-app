@@ -128,7 +128,7 @@ public class DeliveryAdapter  extends PagedListAdapter<DeliveryDetail, DeliveryA
             holder.call.setVisibility(TextUtils.isEmpty(delivery.getCustomerMob()) ? View.GONE : View.VISIBLE);
 
             // Set navigation button visibility
-            holder.navigation.setVisibility(delivery.getLatitude().isEmpty() ? View.GONE : View.VISIBLE);
+            holder.navigation.setVisibility(TextUtils.isEmpty(delivery.getLongitude()) ? View.GONE : View.VISIBLE);
 
             // Set delivery date
             if (!TextUtils.isEmpty(delivery.getExpectedDelivery())) {

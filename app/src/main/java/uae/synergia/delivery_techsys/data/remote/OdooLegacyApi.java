@@ -372,7 +372,9 @@ public final class OdooLegacyApi {
         row.addProperty("QtyIssue", line != null ? plain(num(line, "quantity")) : "0");
         // Line amount incl. tax (from the invoice / sale order); blank when Odoo has no price for it.
         row.addProperty("NetTotal", line != null && !str(line, "amount").isEmpty() ? plain(num(line, "amount")) : "");
-        row.addProperty("longitude", plainOrEmpty(job, "customer_longitude"));
+        // As in TechERP: "longitude" holds the Google Maps link Navigate opens (exact pin when the
+        // customer has one, else a search for the address); "latitude" is the pin's latitude, if any.
+        row.addProperty("longitude", str(job, "customer_maps_url"));
         row.addProperty("latitude", plainOrEmpty(job, "customer_latitude"));
         row.addProperty("CollectionYN", toCollect > 0 ? "Y" : "N");
         row.addProperty("PaymentMethod", paymentType);

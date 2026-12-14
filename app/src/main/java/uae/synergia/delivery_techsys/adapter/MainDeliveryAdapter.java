@@ -91,7 +91,7 @@ public class MainDeliveryAdapter extends RecyclerView.Adapter<MainDeliveryAdapte
             } else {
                 holder.call.setVisibility(View.VISIBLE);
             }
-            if (delivery.getLatitude().isEmpty()) {
+            if (TextUtils.isEmpty(delivery.getLongitude())) {
                 holder.navigation.setVisibility(View.GONE);
             } else {
                 holder.navigation.setVisibility(View.VISIBLE);
