@@ -101,12 +101,8 @@ public class CollectionReport extends BaseReport {
             Collections.sort(collections, new Comparator<Collection>() {
                 @Override
                 public int compare(Collection c1, Collection c2) {
-                    if ("C".equalsIgnoreCase(c1.getCtype()) && "Q".equalsIgnoreCase(c2.getCtype())) {
-                        return -1;
-                    } else if ("Q".equalsIgnoreCase(c1.getCtype()) && "C".equalsIgnoreCase(c2.getCtype())) {
-                        return 1;
-                    }
-                    return 0;
+                    return Integer.compare(uae.synergia.delivery_techsys.data.remote.OdooLegacyApi.ctypeOrder(c1.getCtype()),
+                            uae.synergia.delivery_techsys.data.remote.OdooLegacyApi.ctypeOrder(c2.getCtype()));
                 }
             });
 
@@ -126,10 +122,7 @@ public class CollectionReport extends BaseReport {
                 // Check if type has changed since last item
                 if (!pojo.getCtype().equalsIgnoreCase(lastType)) {
                     lastType = pojo.getCtype();
-                    if (lastType.equalsIgnoreCase("C"))
-                        tableItems.addCell(getCellItemDetails("Cash", fontBoldTheme, PdfPCell.ALIGN_LEFT, false));
-                    else if (lastType.equalsIgnoreCase("Q"))
-                        tableItems.addCell(getCellItemDetails("Cheque", fontBoldTheme, PdfPCell.ALIGN_LEFT, false));
+                    tableItems.addCell(getCellItemDetails(uae.synergia.delivery_techsys.data.remote.OdooLegacyApi.ctypeLabel(lastType), fontBoldTheme, PdfPCell.ALIGN_LEFT, false));
 
                     PdfPCell cell = new PdfPCell(new Phrase(""));
                     cell.setColspan(4);
@@ -140,7 +133,7 @@ public class CollectionReport extends BaseReport {
                 // Add the item details as usual
                 tableItems.addCell(getCellItemDetails(String.valueOf(i + 1), fontSmall, PdfPCell.ALIGN_LEFT, needBGColor));
                 tableItems.addCell(getCellItemDetails(pojo.getCustomerName(), fontSmall, PdfPCell.ALIGN_LEFT, needBGColor));
-                tableItems.addCell(getCellItemDetails(pojo.getCtype().equalsIgnoreCase("C") ? "Cash" : "Cheque", fontSmall, PdfPCell.ALIGN_LEFT, needBGColor));
+                tableItems.addCell(getCellItemDetails(uae.synergia.delivery_techsys.data.remote.OdooLegacyApi.ctypeLabel(pojo.getCtype()), fontSmall, PdfPCell.ALIGN_LEFT, needBGColor));
                 tableItems.addCell(getCellItemDetails(formattedAmount, fontSmall, PdfPCell.ALIGN_LEFT, needBGColor));
             }
 

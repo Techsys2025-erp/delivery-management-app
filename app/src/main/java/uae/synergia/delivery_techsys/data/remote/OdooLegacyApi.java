@@ -1,5 +1,6 @@
 package uae.synergia.delivery_techsys.data.remote;
 
+import uae.synergia.delivery_techsys.utils.log.MLog;
 import android.os.Build;
 import android.text.TextUtils;
 
@@ -268,7 +269,21 @@ public final class OdooLegacyApi {
         body.addProperty("client_ref", "col-" + sno + "-" + compact(date));
         body.addProperty("amount_collected", amount);
         boolean cheque = !TextUtils.isEmpty(chequeNo);
-        body.addProperty("payment_method", cheque ? "cheque" : "cash");
+        String method = "cash";
+        if (cheque) {
+            method = "cheque";
+        } else {
+            // keep the type the office set on the job (card / bank transfer), not always cash
+            try {
+                JsonObject job = ApiClient.data(ApiClient.service().job(sno)).getAsJsonObject();
+                String expected = str(job, "expected_payment_method");
+                if ("card".equals(expected) || "transfer".equals(expected))
+                    method = expected;
+            } catch (Exception e) {
+                MLog.trace(e);
+            }
+        }
+        body.addProperty("payment_method", method);
         if (cheque) {
             body.addProperty("cheque_no", chequeNo);
             if (!TextUtils.isEmpty(chequeDate))
@@ -398,8 +413,11 @@ public final class OdooLegacyApi {
         row.addProperty("CustomerCode", customerCode(customer));
         row.addProperty("CustomerName", str(customer, "name"));
         row.addProperty("Amount", plain(num(job, "amount_to_collect")));
-        // TechERP codes used by the collection screen and report: C = cash, Q = cheque.
-        row.addProperty("Ctype", "cheque".equals(str(job, "expected_payment_method")) ? "Q" : "C");
+        // TechERP codes used by the collection screen and report: C = cash, Q = cheque;
+        // K = card and T = bank transfer were added for Odoo. Once collected, show what was actually received.
+        String method = !TextUtils.isEmpty(str(job, "payment_method")) ? str(job, "payment_method")
+                : str(job, "expected_payment_method");
+        row.addProperty("Ctype", ctypeCode(method));
         row.addProperty("ChequeNo", str(job, "cheque_no"));
         row.addProperty("ChequeDate", str(job, "cheque_date"));
         row.addProperty("Remarks", str(job, "instructions"));
@@ -557,6 +575,38 @@ public final class OdooLegacyApi {
             return "";
         String code = str(customer, "code");
         return !TextUtils.isEmpty(code) ? code : String.valueOf(customer.get("id").getAsLong());
+    }
+
+    /** Odoo payment method -> collection type code (C cash, Q cheque, K card, T bank transfer). */
+    static String ctypeCode(String method) {
+        if ("cheque".equals(method)) return "Q";
+        if ("card".equals(method)) return "K";
+        if ("transfer".equals(method)) return "T";
+        return "C";
+    }
+
+    /** Label for a collection type code, for screens and reports. */
+    public static String ctypeLabel(String ctype) {
+        if (ctype == null) return "";
+        switch (ctype.toUpperCase()) {
+            case "Q": return "Cheque";
+            case "K": return "Card";
+            case "T": return "Bank Transfer";
+            case "C": return "Cash";
+            default: return "";
+        }
+    }
+
+    /** Sort order of collection types in the report: cash, cheque, card, bank transfer. */
+    public static int ctypeOrder(String ctype) {
+        if (ctype == null) return 9;
+        switch (ctype.toUpperCase()) {
+            case "C": return 0;
+            case "Q": return 1;
+            case "K": return 2;
+            case "T": return 3;
+            default: return 9;
+        }
     }
 
     private static String paymentLabel(String method) {

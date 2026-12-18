@@ -767,7 +767,7 @@ public class CommonUtil {
                         sheet.addCell(new Label(4, i + 2, data.get(i).getCustomerName()));
                         sheet.addCell(new Label(5, i + 2, data.get(i).getDocNumber()));
                         sheet.addCell(new Label(6, i + 2, data.get(i).getDocDate()));
-                        String labelValue = data.get(i).getCtype().equalsIgnoreCase("C") ? "Cash" : "Cheque";
+                        String labelValue = uae.synergia.delivery_techsys.data.remote.OdooLegacyApi.ctypeLabel(data.get(i).getCtype());
                         sheet.addCell(new Label(7, i + 2, labelValue));
                         sheet.addCell(new Label(8, i + 2, data.get(i).getAmount()));
                     }

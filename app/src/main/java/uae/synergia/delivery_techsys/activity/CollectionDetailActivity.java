@@ -151,12 +151,8 @@ public class CollectionDetailActivity extends BaseActivity implements BaseViewHe
                             MLog.trace(e);
                         }
                     }
-                    if(!TextUtils.isEmpty(collection.getCtype())) {
-                        if(collection.getCtype().equalsIgnoreCase("C"))
-                            collection_type.setText("Cash");
-                        else if(collection.getCtype().equalsIgnoreCase("Q"))
-                            collection_type.setText("Cheque");
-                    }
+                    if(!TextUtils.isEmpty(collection.getCtype()))
+                        collection_type.setText(uae.synergia.delivery_techsys.data.remote.OdooLegacyApi.ctypeLabel(collection.getCtype()));
                     if(!TextUtils.isEmpty(collection.getChequeNo()))
                         cheque_number.setText(collection.getChequeNo());
                     if(!TextUtils.isEmpty(collection.getChequeDate())) {
